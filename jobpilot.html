@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobPilot — AI Job Search Agent for Singapore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #171d2b;
+    --ink-2: #232c42;
+    --ink-soft: #4a5468;
+    --paper: #eef0f4;
+    --card: #ffffff;
+    --line: #d5d9e2;
+    --match: #b5e33d;
+    --match-deep: #6f9412;
+    --warn: #d9822b;
+    --bad: #c04a3a;
+    --shadow: 0 1px 2px rgba(23,29,43,0.05), 0 6px 20px -8px rgba(23,29,43,0.12);
+    --shadow-lift: 0 2px 4px rgba(23,29,43,0.06), 0 12px 32px -8px rgba(23,29,43,0.18);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(238,240,244,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .brand .mark {
+    width: 26px; height: 26px;
+    background: var(--ink);
+    border-radius: 8px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .brand .mark::after {
+    content: "";
+    position: absolute;
+    left: 6px; top: 6px;
+    width: 14px; height: 14px;
+    background: var(--match);
+    border-radius: 4px 4px 4px 10px;
+  }
+  .topnav {
+    display: flex;
+    gap: 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .topnav a { color: var(--ink-soft); text-decoration: none; }
+  .topnav a:hover { color: var(--ink); }
+
+  .wrap { max-width: 840px; margin: 0 auto; padding: 44px 20px 90px; }
+
+  /* ---------- hero ---------- */
+  .masthead { margin-bottom: 30px; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; background: var(--match); display: inline-block; }
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+  h1 .hl {
+    background: linear-gradient(transparent 62%, var(--match) 62%, var(--match) 92%, transparent 92%);
+  }
+  .sub { color: var(--ink-soft); margin-top: 12px; max-width: 58ch; font-size: 17px; }
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .trust .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 99px;
+    color: var(--ink-soft);
+  }
+  .trust .chip b { color: var(--match-deep); }
+
+  h2.section {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 600;
+    font-size: 23px;
+    margin: 50px 0 6px;
+  }
+  .section-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 16px; }
+
+  /* ---------- panels & inputs ---------- */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .hint { font-weight: 400; color: var(--ink-soft); }
+  input[type="text"], textarea, select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fbfcfe;
+    margin-bottom: 18px;
+    transition: border-color 0.12s ease;
+  }
+  input:focus, textarea:focus, select:focus, button:focus-visible {
+    outline: 3px solid var(--match);
+    outline-offset: 1px;
+    border-color: var(--match-deep);
+  }
+  textarea { resize: vertical; min-height: 64px; }
+  textarea#resume { min-height: 120px; font-size: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  .upload-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -8px 0 18px;
+    flex-wrap: wrap;
+  }
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px dashed var(--ink-soft);
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 13.5px 'Instrument Sans', sans-serif;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .upload-btn:hover { border-color: var(--match-deep); background: #f4f8e6; }
+  .upload-status { font-size: 13px; color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; }
+  .upload-status.ok { color: var(--match-deep); }
+  .upload-status.err { color: var(--bad); }
+  input[type="file"] { display: none; }
+
+  button.go {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font: 600 16px 'Instrument Sans', sans-serif;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: var(--shadow);
+  }
+  button.go:hover:not(:disabled) { background: var(--ink-2); box-shadow: var(--shadow-lift); }
+  button.go:active:not(:disabled) { transform: scale(0.99); }
+  button.go:disabled { opacity: 0.55; cursor: wait; }
+  button.secondary {
+    border: 1px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    font: 600 14px 'Instrument Sans', sans-serif;
+    padding: 11px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  button.secondary:hover:not(:disabled) { background: var(--match); border-color: var(--match-deep); }
+  button.secondary:disabled { opacity: 0.5; cursor: wait; }
+
+  /* ---------- loading ---------- */
+  .loading { display: none; margin-top: 28px; text-align: center; color: var(--ink-soft); }
+  .loading.on { display: block; }
+  .scanline {
+    height: 4px; background: var(--line); border-radius: 2px; overflow: hidden;
+    margin: 0 auto 14px; max-width: 320px; position: relative;
+  }
+  .scanline::after {
+    content: ""; position: absolute; left: -40%; width: 40%; height: 100%;
+    background: var(--match); animation: scan 1.2s linear infinite;
+  }
+  @keyframes scan { to { left: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .scanline::after { animation: none; left: 30%; } }
+  .loading .msg { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  /* ---------- results ---------- */
+  .results { margin-top: 34px; display: none; }
+  .results.on { display: block; }
+  .results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .results-head .rh-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .source-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+  }
+  .source-chip.live { border-color: var(--match-deep); color: var(--match-deep); }
+  .verdict {
+    background: var(--ink); color: #eef0f4;
+    border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; font-size: 15px;
+    box-shadow: var(--shadow);
+  }
+  .verdict strong { color: var(--match); }
+
+  .job {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s ease;
+  }
+  .job:hover { box-shadow: var(--shadow-lift); }
+  .job-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .job h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .job .co { color: var(--ink-soft); font-size: 14px; margin-top: 2px; }
+  .score { text-align: right; flex-shrink: 0; }
+  .score .num { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 27px; line-height: 1; }
+  .score .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  .bar { height: 6px; background: var(--paper); border-radius: 3px; margin: 14px 0; overflow: hidden; }
+  .bar > span {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--match-deep), var(--match));
+    border-radius: 3px; width: 0;
+    transition: width 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; padding: 3px 10px;
+    border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft);
+    background: #fbfcfe;
+  }
+  .tag.gov { border-color: var(--match-deep); color: var(--match-deep); }
+  .job .why { font-size: 14.5px; margin-bottom: 8px; }
+  .job .gap { font-size: 13.5px; color: var(--warn); }
+  .job .gap b { font-weight: 600; }
+  .job a.src {
+    font-size: 13.5px; font-weight: 600; color: var(--ink);
+    text-decoration: underline; text-decoration-color: var(--match);
+    text-decoration-thickness: 2px; text-underline-offset: 3px; align-self: center;
+  }
+
+  /* ---------- actions & accordions ---------- */
+  .actions { display: flex; gap: 8px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  button.act {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 600 12.5px 'Instrument Sans', sans-serif;
+    padding: 8px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  button.act:hover:not(:disabled) { background: var(--match); border-color: var(--match-deep); }
+  button.act:disabled { opacity: 0.5; cursor: wait; }
+  button.act.done { background: var(--match); border-color: var(--match-deep); }
+  button.act .chev {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform 0.18s ease;
+    transform: rotate(0deg);
+  }
+  button.act.open .chev { transform: rotate(180deg); }
+
+  .out {
+    display: none;
+    margin-top: 12px;
+    background: var(--paper);
+    border-left: 3px solid var(--match-deep);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 17px;
+    font-size: 14px;
+    animation: slideDown 0.18s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .out.on { display: block; }
+  .out .out-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .out .out-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--match-deep);
+  }
+  .out .out-tools { display: flex; gap: 12px; align-items: center; }
+  .out .regen, .out .copybtn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font: 600 12px 'Instrument Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 2px;
+  }
+  .out .regen:hover, .out .copybtn:hover { color: var(--ink); }
+  .out .regen:disabled, .out .copybtn:disabled { opacity: 0.5; cursor: wait; }
+  .track-row .t-title a { color: inherit; text-decoration: none; }
+  .track-row .t-title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--match);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .out .out-body { white-space: pre-wrap; }
+  .out .refine-inline { display: flex; gap: 8px; margin-top: 12px; }
+  .out .refine-inline input { margin-bottom: 0; flex: 1; font-size: 13.5px; padding: 8px 11px; }
+  .out .refine-inline button {
+    border: none; border-radius: 8px; background: var(--ink); color: #fff;
+    font: 600 13px 'Instrument Sans', sans-serif; padding: 0 14px; cursor: pointer; flex-shrink: 0;
+  }
+  .out .refine-inline button:disabled { opacity: 0.55; cursor: wait; }
+
+  /* ---------- match score visual ---------- */
+  .delta { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; flex-wrap: wrap; }
+  .delta .big { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 40px; line-height: 1; }
+  .delta .big.now { color: var(--warn); }
+  .delta .big.then { color: var(--match-deep); }
+  .delta .arrow { font-size: 22px; color: var(--ink-soft); }
+  .delta .dlbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  .bk-row { display: grid; grid-template-columns: 110px 1fr 40px; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 13px; }
+  .bk-row .bk-bar { height: 8px; background: #e2e5ec; border-radius: 4px; overflow: hidden; }
+  .bk-row .bk-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--match-deep), var(--match)); border-radius: 4px; }
+  .bk-row .bk-pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: right; }
+  .bk-note { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-soft); margin: -2px 0 6px; }
+  .fix-row { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid #e2e5ec; font-size: 14px; }
+  .fix-row .gain { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--match-deep); flex-shrink: 0; min-width: 42px; }
+
+  /* ---------- tracker ---------- */
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 13px 17px; min-width: 92px;
+    box-shadow: var(--shadow);
+  }
+  .stat .n { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 24px; line-height: 1.1; }
+  .stat .l { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'JetBrains Mono', monospace; }
+  .track-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 34px;
+    gap: 10px; align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 15px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+  }
+  .track-row .t-title { font-weight: 600; }
+  .track-row .t-co { color: var(--ink-soft); font-size: 12.5px; }
+  .track-row select { margin: 0; padding: 7px 9px; font-size: 13px; }
+  .track-row button.del {
+    border: none; background: transparent; color: var(--ink-soft);
+    font-size: 16px; cursor: pointer; border-radius: 6px; padding: 4px;
+  }
+  .track-row button.del:hover { color: var(--bad); }
+  @media (max-width: 560px) { .track-row { grid-template-columns: 1fr 120px 30px; } }
+  .empty { color: var(--ink-soft); font-size: 14px; padding: 8px 2px 14px; }
+  .hq-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .hq-out {
+    display: none; margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--match-deep);
+    border-radius: 14px;
+    padding: 17px 19px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    box-shadow: var(--shadow);
+  }
+  .hq-out.on { display: block; }
+
+  .error {
+    display: none; margin-top: 24px;
+    background: #fdf2ec; border: 1px solid #ecc9ad; border-radius: 12px;
+    padding: 16px 18px; color: #7a4416; font-size: 14.5px;
+  }
+  .error.on { display: block; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+    padding-top: 24px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  footer .foot-brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: var(--ink); font-size: 14px; margin-bottom: 6px; }
+  footer p { max-width: 68ch; margin-bottom: 6px; }
+
+  /* ============ api key banner ============ */
+  .key-banner {
+    background: var(--card);
+    border: 1.5px solid var(--match-deep);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .key-banner.connected {
+    border-color: var(--match-deep);
+    background: #f4f9e8;
+  }
+  .key-inner { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .key-left { flex: 1; min-width: 200px; }
+  .key-title { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+  .key-sub { font-size: 13px; color: var(--ink-soft); }
+  .key-sub a { color: var(--match-deep); text-underline-offset: 3px; }
+  .key-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .key-right input {
+    width: 220px; margin: 0; font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+    padding: 10px 12px; border-radius: 9px;
+  }
+  .key-right button {
+    border: none; border-radius: 9px;
+    background: var(--ink); color: #fff;
+    font: 600 14px 'Instrument Sans', sans-serif;
+    padding: 10px 18px; cursor: pointer; white-space: nowrap;
+  }
+  .key-right button:hover { background: var(--ink-2); }
+  #keyStatus { font-size: 13px; margin-top: 8px; }
+  #keyStatus.ok { color: var(--match-deep); font-weight: 600; }
+  #keyStatus.err { color: var(--bad); }
+  @media (max-width: 640px) {
+    .key-inner { flex-direction: column; gap: 12px; }
+    .key-right { width: 100%; }
+    .key-right input { width: 100%; }
+    .key-right button { width: 100%; padding: 13px; }
+  }
+
+  /* ============ premium refinements ============ */
+  :root { --line: #e0e3ea; }
+  .job { border: 1px solid var(--line); }
+  .tag { border-color: #e6e9ef; }
+  button.act { border-color: #c9cedb; border-radius: 10px; }
+  button.act:hover:not(:disabled) { border-color: var(--match-deep); }
+  button.act.done { border-color: var(--match-deep); }
+  input[type="text"], textarea, select { border-color: #dde1e9; }
+  .refine-row2 { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+
+  ::selection { background: var(--match); color: var(--ink); }
+  a, button { -webkit-tap-highlight-color: transparent; }
+
+  .job { animation: cardIn 0.25s ease both; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .job { animation: none; } }
+
+  /* ============ mobile ============ */
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .wrap { padding: 30px 16px 70px; }
+    .topbar-in { padding: 12px 16px; }
+    .topnav { gap: 14px; font-size: 13px; }
+    .masthead { margin-bottom: 24px; }
+    .sub { font-size: 15.5px; }
+    .trust { gap: 6px; }
+    .trust .chip { font-size: 10px; padding: 4px 9px; }
+
+    .panel { padding: 20px 18px; border-radius: 14px; }
+    input[type="text"], textarea, select { font-size: 16px; }
+
+    h2.section { font-size: 20px; margin-top: 40px; }
+
+    .job { padding: 18px 16px; border-radius: 14px; }
+    .job h3 { font-size: 17px; }
+    .score .num { font-size: 22px; }
+
+    .actions { gap: 7px; }
+    button.act {
+      font-size: 12.5px;
+      padding: 10px 12px;
+      min-height: 40px;
+      flex: 1 1 calc(50% - 7px);
+      justify-content: center;
+    }
+    .actions a.src { flex: 1 1 100%; text-align: center; padding: 6px 0 0; }
+
+    .out { padding: 13px 14px; font-size: 13.5px; }
+    .delta { gap: 14px; }
+    .delta .big { font-size: 32px; }
+    .bk-row { grid-template-columns: 84px 1fr 38px; gap: 8px; font-size: 12px; }
+    .fix-row { font-size: 13px; }
+
+    .refine-row2 { grid-template-columns: 1fr; }
+    .refine-row2 button { padding: 13px; }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat { min-width: 0; padding: 12px 14px; }
+    .track-row { grid-template-columns: 1fr; gap: 8px; padding: 13px 14px; }
+    .track-row select { width: 100%; }
+    .track-row button.del { justify-self: end; margin-top: -34px; }
+
+    .hq-actions { flex-direction: column; }
+    .hq-actions button { width: 100%; padding: 13px; }
+  }
+
+  @media (min-width: 900px) {
+    .wrap { padding-top: 56px; }
+    .masthead { margin-bottom: 38px; }
+    .panel { padding: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark"></span>JobPilot</div>
+    <nav class="topnav">
+      <a href="#search">Find jobs</a>
+      <a href="#hq">Search HQ</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">AI job search agent · Singapore</div>
+    <h1>Stop applying blind.<br>Run your search like <span class="hl">an operation.</span></h1>
+    <p class="sub">JobPilot pulls live listings straight from JobStreet and MyCareersFuture's own data feeds, scores your resume against each role, shows the exact changes that raise your odds, vets the company, preps your interview — and diagnoses your whole search when responses go quiet.</p>
+    <div class="trust">
+      <span class="chip"><b>●</b> JobStreet live data</span>
+      <span class="chip"><b>●</b> MyCareersFuture official API</span>
+      <span class="chip">Resume match scoring</span>
+      <span class="chip">Application diagnostics</span>
+    </div>
+  </header>
+
+  <div id="keyBanner" class="key-banner">
+    <div class="key-inner">
+      <div class="key-left">
+        <div class="key-title">Connect your Anthropic API key</div>
+        <div class="key-sub">Stays in memory only — never stored, never sent anywhere except Anthropic's servers. <a href="https://console.anthropic.com/account/keys" target="_blank" rel="noopener">Get a key →</a></div>
+      </div>
+      <div class="key-right">
+        <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+        <button onclick="saveKey()">Connect</button>
+      </div>
+    </div>
+    <div id="keyStatus"></div>
+  </div>
+
+  <section class="panel" id="search" aria-label="Your profile">
+    <label for="role">Target role <span class="hint">— be specific</span></label>
+    <input type="text" id="role" placeholder="e.g. junior data analyst in fintech, hybrid" autocomplete="off">
+
+    <label for="resume">Your resume <span class="hint">— paste text or upload a file. Every insight is computed against this</span></label>
+    <textarea id="resume" placeholder="Paste your resume text here, or upload a PDF below. Used for match scoring, resume tailoring, interview prep and search diagnosis."></textarea>
+    <div class="upload-row">
+      <label class="upload-btn" for="resumeFile">⬆ Upload resume (PDF or TXT)</label>
+      <input type="file" id="resumeFile" accept=".pdf,.txt,.md,text/plain,application/pdf">
+      <span class="upload-status" id="uploadStatus"></span>
+      <span class="upload-status" id="resumeCount" style="margin-left:auto"></span>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="salary">Expected salary <span class="hint">— optional</span></label>
+        <input type="text" id="salary" placeholder="e.g. $3,500–4,500/mo" autocomplete="off">
+      </div>
+      <div>
+        <label for="loc">Location</label>
+        <input type="text" id="loc" value="Singapore" autocomplete="off">
+      </div>
+    </div>
+
+    <button class="go" id="goBtn" onclick="analyze()">Find my best fits</button>
+  </section>
+
+  <div class="loading" id="loading" role="status">
+    <div class="scanline" aria-hidden="true"></div>
+    <div class="msg" id="loadMsg">Querying MyCareersFuture…</div>
+  </div>
+
+  <div class="error" id="errorBox"></div>
+
+  <section class="results" id="results" aria-label="Match results">
+    <div class="results-head">
+      <span class="rh-text" id="resultsHead"></span>
+      <span class="source-chip" id="sourceChip"></span>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div id="jobList"></div>
+
+    <div class="panel" style="border-style:dashed; box-shadow:none">
+      <label for="refineInput">Not quite right? Tell your agent what to change</label>
+      <div class="refine-row2">
+        <input type="text" id="refineInput" placeholder="e.g. too senior — entry-level only, or: remote roles only" autocomplete="off" style="margin-bottom:0">
+        <button class="secondary" id="refineBtn" onclick="refineSearch()">Refine search</button>
+      </div>
+      <div class="meta" id="refineHistory" style="margin-top:10px;margin-bottom:0"></div>
+    </div>
+  </section>
+
+  <h2 class="section" id="hq">Search HQ</h2>
+  <p class="section-sub">Your application log and strategy tools. The log is saved on this device across sessions.</p>
+
+  <div class="stats" id="stats"></div>
+  <div class="track-list" id="trackList"></div>
+  <div class="empty" id="trackEmpty">No applications tracked yet. Hit “+ Track” on any job match, and update statuses as you hear back.</div>
+
+  <div class="hq-actions">
+    <button class="secondary" id="diagnoseBtn" onclick="diagnose()">Diagnose my search</button>
+    <button class="secondary" id="strategyBtn" onclick="roleStrategy()">Am I targeting the right roles?</button>
+  </div>
+  <div class="hq-out" id="hqOut"></div>
+
+  <footer>
+    <div class="foot-brand">JobPilot</div>
+    <p>Listings sourced live from JobStreet's public search feed and MyCareersFuture's public API (Workforce Singapore / GovTech), with web search as fallback across other boards. Match scores and projections are AI analysis of your resume against each listing — a model of your odds, not a guarantee.</p>
+    <p>Your resume and application log stay in this app and are not shared. Always verify listings and apply on the source site.</p>
+  </footer>
+</div>
+
+<script>
+/* ================= state ================= */
+const S = {
+  profile: null,
+  refinements: [],
+  shownJobs: [],
+  tracked: [],
+  lastSource: ""
+};
+const STORE_KEY = "jobpilot-tracked";
+const PROFILE_KEY = "jobpilot-profile";
+let memStore = {};
+
+/* ================= storage ================= */
+async function storeGet(key) {
+  try {
+    if (window.storage && window.storage.get) {
+      const r = await window.storage.get(key);
+      return r ? r.value : null;
+    }
+  } catch (e) { /* missing key or unavailable */ }
+  return memStore[key] || null;
+}
+async function storeSet(key, value) {
+  try {
+    if (window.storage && window.storage.set) {
+      await window.storage.set(key, value);
+      return;
+    }
+  } catch (e) { /* fall through */ }
+  memStore[key] = value;
+}
+
+/* ================= API key management ================= */
+let _apiKey = "";
+
+function saveKey() {
+  const input = document.getElementById("apiKey");
+  const key = input.value.trim();
+  const status = document.getElementById("keyStatus");
+  const banner = document.getElementById("keyBanner");
+
+  if (!key) {
+    status.textContent = "Paste your API key first.";
+    status.className = "err";
+    return;
+  }
+  if (!key.startsWith("sk-ant-")) {
+    status.textContent = "That doesn't look like an Anthropic key — it should start with sk-ant-";
+    status.className = "err";
+    return;
+  }
+  _apiKey = key;
+  input.value = "sk-ant-••••••••••••••••" + key.slice(-4);
+  input.disabled = true;
+  status.textContent = "✓ Connected — key active for this session only";
+  status.className = "ok";
+  banner.classList.add("connected");
+  banner.querySelector("button").textContent = "Connected ✓";
+  banner.querySelector("button").disabled = true;
+}
+
+// also allow Enter key in the key input
+document.getElementById("apiKey").addEventListener("keydown", e => {
+  if (e.key === "Enter") saveKey();
+});
+
+function getKey() {
+  if (_apiKey) return _apiKey;
+  // Running inside Claude's in-chat preview — the preview injects auth automatically,
+  // so we can proceed without a key and let the proxy handle it.
+  return null;
+}
+
+/* ================= utilities ================= */
+const LOAD_MSGS = [
+  "Querying MyCareersFuture…",
+  "Cross-checking other job boards…",
+  "Comparing roles against your resume…",
+  "Scoring and ranking matches…"
+];
+let loadTimer = null;
+
+function setLoading(on) {
+  const box = document.getElementById("loading");
+  const btn = document.getElementById("goBtn");
+  box.classList.toggle("on", on);
+  btn.disabled = on;
+  btn.textContent = on ? "Analysing…" : "Find my best fits";
+  clearInterval(loadTimer);
+  if (on) {
+    let i = 0;
+    document.getElementById("loadMsg").textContent = LOAD_MSGS[0];
+    loadTimer = setInterval(() => {
+      i = (i + 1) % LOAD_MSGS.length;
+      document.getElementById("loadMsg").textContent = LOAD_MSGS[i];
+    }, 4000);
+  }
+}
+function showError(msg) {
+  const box = document.getElementById("errorBox");
+  box.textContent = msg;
+  box.classList.add("on");
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function clearError() { document.getElementById("errorBox").classList.remove("on"); }
+
+async function copyText(btn, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e2) { /* best effort */ }
+    ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = "Copied ✓";
+  setTimeout(() => { btn.textContent = old; }, 1500);
+}
+function esc(s) {
+  const d = document.createElement("div");
+  d.textContent = String(s == null ? "" : s);
+  return d.innerHTML;
+}
+
+async function callClaude(content, useSearch) {
+  const body = {
+    model: "claude-sonnet-4-6",
+    max_tokens: 1000,
+    messages: [{ role: "user", content }]
+  };
+  if (useSearch) body.tools = [{ type: "web_search_20250305", name: "web_search" }];
+
+  const key = getKey();
+  const headers = { "Content-Type": "application/json" };
+  if (key) {
+    headers["x-api-key"] = key;
+    headers["anthropic-version"] = "2023-06-01";
+    headers["anthropic-dangerous-allow-browser"] = "true";
+  }
+
+  let response;
+  try {
+    response = await withTimeout(fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body)
+    }), 45000, "Claude API");
+  } catch (e) {
+    throw new Error("Couldn't reach the AI service — " + e.message);
+  }
+
+  if (!response.ok) {
+    throw new Error("AI service returned HTTP " + response.status);
+  }
+
+  let data;
+  try {
+    data = await response.json();
+  } catch (e) {
+    throw new Error("AI service returned an unreadable response");
+  }
+  if (data.error) throw new Error(data.error.message || "API error");
+
+  const text = (data.content || [])
+    .filter(b => b.type === "text")
+    .map(b => b.text)
+    .join("\n")
+    .trim();
+  if (!text) throw new Error("AI service returned an empty response");
+  return text;
+}
+
+function extractJSON(text, arrayKey) {
+  const clean = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+  const start = clean.indexOf("{");
+  if (start === -1) throw new Error("No JSON found in response");
+  const raw = clean.slice(start);
+  const end = raw.lastIndexOf("}");
+  if (end !== -1) {
+    try { return JSON.parse(raw.slice(0, end + 1)); } catch (e) { /* salvage */ }
+  }
+  if (arrayKey) {
+    const idx = raw.indexOf('"' + arrayKey + '"');
+    if (idx !== -1) {
+      let lastComplete = -1, depth = 0, inStr = false, escNext = false;
+      for (let i = idx; i < raw.length; i++) {
+        const c = raw[i];
+        if (escNext) { escNext = false; continue; }
+        if (c === "\\") { escNext = true; continue; }
+        if (c === '"') { inStr = !inStr; continue; }
+        if (inStr) continue;
+        if (c === "{") depth++;
+        if (c === "}") { depth--; if (depth === 0) lastComplete = i; }
+      }
+      if (lastComplete !== -1) {
+        try { return JSON.parse(raw.slice(0, lastComplete + 1) + "]}"); } catch (e) { /* fall */ }
+      }
+    }
+  }
+  throw new Error("Response was cut off and couldn't be repaired — try again");
+}
+
+function resumeBrief() {
+  const r = S.profile ? S.profile.resume : "";
+  if (!r) return "not provided";
+  return r.length > 1200 ? r.slice(0, 1200) + " …(truncated)" : r;
+}
+
+/* ================= resume upload ================= */
+document.getElementById("resumeFile").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const status = document.getElementById("uploadStatus");
+  status.className = "upload-status";
+
+  try {
+    if (file.type === "text/plain" || /\.(txt|md)$/i.test(file.name)) {
+      status.textContent = "Reading " + file.name + "…";
+      const text = await file.text();
+      document.getElementById("resume").value = text.trim();
+      updateResumeCount();
+      status.textContent = "✓ " + file.name + " loaded";
+      status.classList.add("ok");
+      return;
+    }
+
+    if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
+      if (file.size > 8 * 1024 * 1024) throw new Error("PDF too large (max 8MB)");
+      status.textContent = "Extracting text from " + file.name + "…";
+
+      const base64 = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result.split(",")[1]);
+        r.onerror = () => rej(new Error("Couldn't read the file"));
+        r.readAsDataURL(file);
+      });
+
+      const text = await callClaude([
+        { type: "document", source: { type: "base64", media_type: "application/pdf", data: base64 } },
+        { type: "text", text: "Extract this resume as plain text. Preserve all roles, employers, dates, skills, certifications, education, and any numbers/metrics exactly as written. Condense formatting but do not summarise away content. If longer than 600 words, compress descriptions while keeping every role, skill and cert. Respond with ONLY the extracted text, no preamble." }
+      ], false);
+
+      if (!text || text.length < 40) throw new Error("Couldn't extract readable text — is this a scanned image PDF?");
+      document.getElementById("resume").value = text;
+      updateResumeCount();
+      status.textContent = "✓ " + file.name + " extracted (" + text.split(/\s+/).length + " words)";
+      status.classList.add("ok");
+      return;
+    }
+
+    throw new Error("Unsupported file type — use PDF or TXT");
+  } catch (err) {
+    status.textContent = "✗ " + err.message;
+    status.classList.add("err");
+  } finally {
+    e.target.value = "";
+  }
+});
+
+/* ================= JobStreet (SEEK platform) live API ================= */
+async function fetchJobStreet(query, limit) {
+  // JobStreet runs on SEEK's platform; its frontend search is a public JSON endpoint.
+  // Endpoint paths have changed over time, so we try current + legacy in order.
+  const candidates = [
+    "https://sg.jobstreet.com/api/jobsearch/v5/search?siteKey=SG-Main&sourcesystem=houston&locale=en-SG&pageSize=" +
+      (limit || 15) + "&page=1&keywords=" + encodeURIComponent(query),
+    "https://www.jobstreet.com.sg/api/chalice-search/v4/search?siteKey=SG-Main&sourcesystem=houston&pageSize=" +
+      (limit || 15) + "&page=1&keywords=" + encodeURIComponent(query)
+  ];
+  for (const url of candidates) {
+    try {
+      const res = await withTimeout(fetch(url), 9000, "JobStreet API");
+      if (!res.ok) continue;
+      const data = await res.json();
+      const items = data.data || data.results || [];
+      const jobs = items.map(r => {
+        const id = r.id || r.jobId || "";
+        return {
+          title: r.title || r.roleTitle || "",
+          company: (r.advertiser && r.advertiser.description) || r.companyName ||
+                   (r.companyProfileStructuredData && r.companyProfileStructuredData.name) || "Undisclosed",
+          salaryLabel: (r.salary && (r.salary.label || r.salary)) || r.salaryLabel || "",
+          type: r.workType || (Array.isArray(r.workTypes) ? r.workTypes.join("/") : "") || "",
+          teaser: (r.teaser || "").slice(0, 120),
+          listed: r.listingDate || r.listingDateDisplay || "",
+          url: id ? "https://sg.jobstreet.com/job/" + id : ""
+        };
+      }).filter(j => j.title);
+      if (jobs.length) return jobs;
+    } catch (e) {
+      /* try next candidate */
+    }
+  }
+  throw new Error("JobStreet API unreachable");
+}
+
+/* ================= MyCareersFuture live API ================= */
+function withTimeout(promise, ms, label) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error((label || "Request") + " timed out")), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+async function fetchMCF(query, limit) {
+  const url = "https://api.mycareersfuture.gov.sg/v2/jobs?search=" +
+    encodeURIComponent(query) + "&limit=" + (limit || 15) + "&page=0";
+  const res = await withTimeout(fetch(url), 9000, "MyCareersFuture API");
+  if (!res.ok) throw new Error("MCF HTTP " + res.status);
+  const data = await res.json();
+  const results = data.results || [];
+  return results.map(r => ({
+    title: r.title || "",
+    company: (r.postedCompany && r.postedCompany.name) || "Undisclosed",
+    salaryMin: r.salary && r.salary.minimum,
+    salaryMax: r.salary && r.salary.maximum,
+    type: (r.employmentTypes && r.employmentTypes[0] && r.employmentTypes[0].employmentType) || "",
+    level: (r.positionLevels && r.positionLevels[0] && r.positionLevels[0].position) || "",
+    skills: (r.skills || []).slice(0, 6).map(s => s.skill).filter(Boolean),
+    url: (r.metadata && (r.metadata.jobDetailsUrl || "")) ||
+         "https://www.mycareersfuture.gov.sg/search?search=" + encodeURIComponent(r.title || query)
+  })).filter(j => j.title);
+}
+
+/* ================= search & refine ================= */
+async function analyze() {
+  const role = document.getElementById("role").value.trim();
+  if (!role) { showError("Enter the role you're looking for first."); return; }
+
+  S.profile = {
+    role,
+    resume: document.getElementById("resume").value.trim(),
+    salary: document.getElementById("salary").value.trim(),
+    loc: document.getElementById("loc").value.trim() || "Singapore"
+  };
+  storeSet(PROFILE_KEY, JSON.stringify(S.profile)); // fire-and-forget persist
+  S.refinements = [];
+  S.shownJobs = [];
+  document.getElementById("refineHistory").innerHTML = "";
+
+  await runSearch();
+}
+
+async function refineSearch() {
+  const input = document.getElementById("refineInput");
+  const feedback = input.value.trim();
+  if (!feedback) { input.focus(); return; }
+  if (!S.profile) { showError("Run a search first."); return; }
+
+  S.refinements.push(feedback);
+  input.value = "";
+  const t = document.createElement("span");
+  t.className = "tag";
+  t.textContent = feedback;
+  document.getElementById("refineHistory").appendChild(t);
+
+  const btn = document.getElementById("refineBtn");
+  btn.disabled = true;
+  btn.textContent = "Refining…";
+  try { await runSearch(); }
+  finally { btn.disabled = false; btn.textContent = "Refine search"; }
+}
+
+function verifiedBlock(listings) {
+  return listings.map((j, i) => {
+    let sal = "salary n/a";
+    if (j.salaryMin || j.salaryMax) sal = `S$${j.salaryMin || "?"}-${j.salaryMax || "?"}/mo`;
+    else if (j.salaryLabel) sal = j.salaryLabel;
+    const extra = j.skills && j.skills.length ? "skills: " + j.skills.join(", ")
+      : (j.teaser ? "teaser: " + j.teaser : "");
+    return `${i + 1}. [${j.vSource}] ${j.title} | ${j.company} | ${sal} | ${j.type || ""} ${j.level || ""} | ${extra}`;
+  }).join("\n");
+}
+
+async function runSearch() {
+  const p = S.profile;
+  const isSG = /singapore/i.test(p.loc);
+  clearError();
+  setLoading(true);
+
+  // Step 1: hit both live APIs in parallel (Singapore only)
+  let verified = [];
+  let liveSources = [];
+  if (isSG) {
+    const [jsRes, mcfRes] = await Promise.allSettled([
+      fetchJobStreet(p.role, 12),
+      fetchMCF(p.role, 12)
+    ]);
+    if (jsRes.status === "fulfilled" && jsRes.value.length) {
+      jsRes.value.forEach(j => { j.vSource = "JobStreet"; });
+      verified = verified.concat(jsRes.value);
+      liveSources.push("JobStreet");
+    } else {
+      console.warn("JobStreet API:", jsRes.reason && jsRes.reason.message);
+    }
+    if (mcfRes.status === "fulfilled" && mcfRes.value.length) {
+      mcfRes.value.forEach(j => { j.vSource = "MyCareersFuture"; });
+      verified = verified.concat(mcfRes.value);
+      liveSources.push("MyCareersFuture");
+    } else {
+      console.warn("MCF API:", mcfRes.reason && mcfRes.reason.message);
+    }
+  }
+  const anyLive = verified.length > 0;
+  S.lastSource = anyLive ? liveSources.join(" + ") : "search";
+
+  // Step 2: build the ranking prompt
+  let prompt = `You are a job market analyst for job seekers in ${p.loc}.
+
+Candidate profile:
+- Ideal role: ${p.role}
+- Resume/experience: ${resumeBrief()}
+- Expected salary: ${p.salary || "not provided"}
+- Location: ${p.loc}`;
+
+  if (S.refinements.length) {
+    prompt += `
+
+IMPORTANT — the candidate refined their criteria. Apply ALL of these; they override the original profile where they conflict:
+${S.refinements.map((r, i) => `${i + 1}. ${r}`).join("\n")}`;
+  }
+  if (S.shownJobs.length) {
+    prompt += `
+
+Already shown (do NOT repeat unless a refinement asks to revisit):
+${S.shownJobs.map(j => `- ${j.title} at ${j.company}`).join("\n")}`;
+  }
+
+  if (anyLive) {
+    prompt += `
+
+VERIFIED LIVE LISTINGS pulled directly from ${liveSources.join(" and ")}'s own APIs (real, current data — prefer these):
+${verifiedBlock(verified)}
+
+Task: Pick the 5 BEST FITS for this candidate. Draw primarily from the verified listings above — reference each by its number in "vIndex". You may ALSO use web search to add up to 1 strong find from another board if it clearly beats the verified options — set vIndex to 0 for that one.`;
+  } else {
+    prompt += `
+
+Task: Use web search to find CURRENT, real job listings matching this profile. Prioritise JobStreet, FastJobs, MyCareersFuture, and LinkedIn Jobs in ${p.loc}. Run 2-3 searches with different phrasings. Select the 5 BEST FITS. Set vIndex to 0 for all.`;
+  }
+
+  prompt += `
+
+Score each 0-100 on fit (role match, seniority, skills overlap with their resume, salary alignment if known).
+
+Respond with ONLY valid JSON. No fences, no preamble, no line breaks in strings. BE VERY CONCISE — stay under 750 tokens. Shape:
+{
+  "verdict": "max 30 words: how strong their market is and what to do",
+  "jobs": [
+    {
+      "vIndex": 3,
+      "title": "job title",
+      "company": "company or 'Undisclosed'",
+      "source": "JobStreet | MyCareersFuture | LinkedIn | Other",
+      "salary": "salary or 'Not listed'",
+      "type": "employment type or empty string",
+      "matchScore": 87,
+      "why": "max 15 words: why this fits them",
+      "gap": "max 10 words: one honest gap, or empty string",
+      "url": "URL only for web-search finds; empty string for verified listings"
+    }
+  ]
+}
+
+Rules: exactly 5 jobs (fewer only if fewer exist — say so in verdict). Never invent listings, companies or URLs.`;
+
+  try {
+    let report;
+    try {
+      report = extractJSON(await callClaude(prompt, true), "jobs");
+    } catch (parseErr) {
+      // one automatic retry — transient truncation or malformed output
+      console.warn("First attempt failed, retrying:", parseErr.message);
+      report = extractJSON(await callClaude(prompt, true), "jobs");
+    }
+
+    // Re-attach verified URLs/salary/source from live API data by index
+    (Array.isArray(report.jobs) ? report.jobs : []).forEach(j => {
+      const idx = Number(j.vIndex) || 0;
+      if (anyLive && idx >= 1 && idx <= verified.length) {
+        const src = verified[idx - 1];
+        j.url = src.url;
+        j.source = src.vSource;
+        j.verified = true;
+        if (!j.salary || j.salary === "Not listed") {
+          if (src.salaryMin || src.salaryMax) {
+            const fmt = n => n ? Number(n).toLocaleString("en-SG") : "?";
+            j.salary = "S$" + fmt(src.salaryMin) + "–" + fmt(src.salaryMax) + "/mo";
+          } else if (src.salaryLabel) j.salary = src.salaryLabel;
+        }
+        if (!j.type && src.type) j.type = src.type;
+      }
+      S.shownJobs.push({ title: j.title, company: j.company });
+    });
+    if (S.shownJobs.length > 25) S.shownJobs = S.shownJobs.slice(-25);
+
+    render(report, liveSources);
+  } catch (err) {
+    console.error(err);
+    showError("Couldn't complete the analysis — " + err.message + ". Try again, or make the role description more specific.");
+  } finally {
+    setLoading(false);
+  }
+}
+
+/* ================= render results ================= */
+const ACTIONS = [
+  { key: "matchscore", label: "Score my resume", panel: "Resume match analysis" },
+  { key: "research",   label: "Research company", panel: "Company research" },
+  { key: "tailor",     label: "Tailor resume", panel: "Tailored resume plan" },
+  { key: "prep",       label: "Interview prep", panel: "Interview prep" },
+  { key: "draft",      label: "Draft message", panel: "Application message" }
+];
+
+function render(report, liveSources) {
+  const jobs = Array.isArray(report.jobs) ? report.jobs : [];
+  document.getElementById("resultsHead").textContent =
+    jobs.length + " match" + (jobs.length === 1 ? "" : "es") + " · " + S.profile.role +
+    (S.refinements.length ? " · refined ×" + S.refinements.length : "");
+
+  const chip = document.getElementById("sourceChip");
+  if (liveSources && liveSources.length) {
+    chip.textContent = "● Live: " + liveSources.join(" + ");
+    chip.className = "source-chip live";
+  } else {
+    chip.textContent = "○ Web search (live APIs unreachable here)";
+    chip.className = "source-chip";
+  }
+
+  document.getElementById("verdict").innerHTML =
+    "<strong>Agent verdict:</strong> " + esc(report.verdict || "No verdict returned.");
+
+  const list = document.getElementById("jobList");
+  list.innerHTML = "";
+
+  if (!jobs.length) {
+    list.innerHTML = '<div class="empty">No matches came back for this search. Try broadening the role title, or use the refine box below to adjust criteria.</div>';
+    document.getElementById("results").classList.add("on");
+    return;
+  }
+
+  jobs
+    .slice()
+    .sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0))
+    .forEach(j => {
+      j.outputs = {};
+      const score = Math.max(0, Math.min(100, Number(j.matchScore) || 0));
+      const card = document.createElement("article");
+      card.className = "job";
+      card.innerHTML = `
+        <div class="job-top">
+          <div>
+            <h3>${esc(j.title)}</h3>
+            <div class="co">${esc(j.company)}</div>
+          </div>
+          <div class="score">
+            <div class="num">${score}</div>
+            <div class="lbl">fit</div>
+          </div>
+        </div>
+        <div class="bar"><span data-w="${score}"></span></div>
+        <div class="meta">
+          <span class="tag${j.verified ? " gov" : ""}">${j.verified ? "✓ " : ""}${esc(j.source || "Source unknown")}</span>
+          ${j.salary && j.salary !== "Not listed" ? `<span class="tag">${esc(j.salary)}</span>` : ""}
+          ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}
+        </div>
+        <p class="why">${esc(j.why)}</p>
+        ${j.gap ? `<p class="gap"><b>Watch out:</b> ${esc(j.gap)}</p>` : ""}
+        <div class="actions">
+          ${ACTIONS.map(a => `<button class="act" data-key="${a.key}">${a.label} <span class="chev">▾</span></button>`).join("")}
+          <button class="act" data-key="track">+ Track</button>
+          ${j.url ? `<a class="src" href="${esc(j.url)}" target="_blank" rel="noopener">Listing →</a>` : ""}
+        </div>
+        ${ACTIONS.map(a => `
+          <div class="out" data-out="${a.key}">
+            <div class="out-head">
+              <span class="out-label">${a.panel}</span>
+              <span class="out-tools">
+                <button class="copybtn">Copy</button>
+                <button class="regen">Regenerate</button>
+              </span>
+            </div>
+            <div class="out-body"></div>
+            <div class="refine-inline" style="display:none">
+              <input type="text" placeholder="Refine this — e.g. more quantified, shorter, focus on leadership" autocomplete="off">
+              <button>Refine</button>
+            </div>
+          </div>`).join("")}
+      `;
+
+      card.querySelectorAll("button.act").forEach(btn => {
+        const key = btn.dataset.key;
+        if (key === "track") {
+          btn.addEventListener("click", () => trackJob(btn, j));
+        } else {
+          btn.addEventListener("click", () => toggleAction(card, btn, j, key));
+        }
+      });
+      card.querySelectorAll(".out").forEach(out => {
+        const key = out.dataset.out;
+        out.querySelector(".regen").addEventListener("click", ev => {
+          const actBtn = card.querySelector(`button.act[data-key="${key}"]`);
+          runAction(card, actBtn, j, key, true);
+        });
+        out.querySelector(".copybtn").addEventListener("click", ev => {
+          const text = key === "matchscore" ? (j.outputs.matchscore || "") : (j.outputs[key] || "");
+          if (text) copyText(ev.currentTarget, text);
+        });
+        const box = out.querySelector(".refine-inline");
+        const input = box.querySelector("input");
+        const rbtn = box.querySelector("button");
+        const go = () => refineOutput(card, j, key, input, rbtn);
+        rbtn.addEventListener("click", go);
+        input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      });
+
+      list.appendChild(card);
+    });
+
+  document.getElementById("results").classList.add("on");
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".job .bar > span").forEach(s => { s.style.width = s.dataset.w + "%"; });
+  });
+  document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ================= accordion toggle ================= */
+function toggleAction(card, btn, j, key) {
+  const out = card.querySelector(`.out[data-out="${key}"]`);
+  const hasContent = !!(j.outputs[key] || j.outputs[key + "Rendered"]);
+
+  if (out.classList.contains("on")) {
+    out.classList.remove("on");
+    btn.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    return;
+  }
+  if (hasContent) {
+    out.classList.add("on");
+    btn.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    return;
+  }
+  runAction(card, btn, j, key, false);
+}
+
+/* ================= per-job AI actions ================= */
+function buildActionPrompt(j, key, refineNote, previous) {
+  const p = S.profile;
+  const jobLine = `${j.title} at ${j.company} (${j.source}${j.salary && j.salary !== "Not listed" ? ", " + j.salary : ""})`;
+  const researchCtx = j.outputs.research
+    ? `\n\nCompany research already done (use it):\n${j.outputs.research.slice(0, 800)}`
+    : "";
+  const matchCtx = j.outputs.matchscore
+    ? `\n\nMatch analysis already done — prioritise closing these gaps:\n${j.outputs.matchscore.slice(0, 600)}`
+    : "";
+  const refineCtx = refineNote
+    ? `\n\nPrevious version:\n${(previous || "").slice(0, 900)}\n\nThe candidate wants this changed: "${refineNote}". Produce the improved version.`
+    : "";
+
+  if (key === "matchscore") {
+    return `You are a resume-to-job match analyst. Score how well this candidate's CURRENT resume matches this job, then identify the changes that would raise the score most.
+
+Job: ${jobLine}
+Candidate's resume:
+${resumeBrief()}
+
+Score dimensions: Skills overlap, Relevant experience, Keywords/ATS alignment, Seniority fit.
+
+Respond with ONLY valid JSON, no fences, no preamble, no line breaks in strings, under 600 tokens:
+{
+  "current": 34,
+  "breakdown": [
+    {"area": "Skills", "pct": 40, "note": "max 12 words"},
+    {"area": "Experience", "pct": 35, "note": "max 12 words"},
+    {"area": "Keywords", "pct": 20, "note": "max 12 words"},
+    {"area": "Seniority", "pct": 45, "note": "max 12 words"}
+  ],
+  "changes": [
+    {"fix": "max 15 words, specific and actionable", "gain": 12}
+  ],
+  "projected": 81,
+  "note": "max 20 words: honest caveat about what no resume edit can fix, or empty string"
+}
+
+Rules: exactly 4 breakdown areas as listed. 3-5 changes with realistic gains. projected = current + sum of gains, capped at 95. Changes must only reframe or surface REAL experience from their resume — never suggest inventing anything. If the fundamental fit is weak, say so in note.`;
+  }
+
+  if (key === "research") {
+    return `Research the company "${j.company}" in ${p.loc} as a potential employer for a candidate targeting: ${p.role}. Use web search (2-3 searches: company overview, employee reviews/culture, recent news).
+
+Respond in PLAIN TEXT, no markdown symbols, max 180 words, exactly these sections:
+OVERVIEW: what they do, size, industry (2 lines)
+CULTURE: what employees say — honest general sentiment (2 lines)
+RECENT: notable news, growth or layoffs (1-2 lines)
+RED FLAGS: anything concerning, or "None found" (1-2 lines)
+FIT VERDICT: is this the right environment for this candidate — direct answer (2 lines)${refineCtx}`;
+  }
+
+  if (key === "tailor") {
+    return `You are a resume strategist. Tailor this candidate's resume for a specific job.
+
+Job: ${jobLine}
+Candidate's current resume/experience:
+${resumeBrief()}${researchCtx}${matchCtx}
+
+Respond in PLAIN TEXT, no markdown symbols, max 280 words, exactly these sections:
+HEADLINE SUMMARY: 2-line professional summary rewritten for THIS role
+SKILLS TO FEATURE: the 6-8 skills to list, in priority order (only ones they plausibly have)
+CERTS TO SHOW: which of their certs matter here, or what one cert would close the biggest gap
+REWRITE THESE BULLETS: their 3 strongest experience points rewritten as achievement bullets aimed at this job (quantify where their resume gives numbers; never invent numbers)
+CUT: what to remove or shrink — be specific
+ATS KEYWORDS: 8-10 exact terms from this type of job posting to include${refineCtx}
+
+Rules: only use experience actually in their resume. Never fabricate employers, numbers, or credentials.`;
+  }
+
+  if (key === "prep") {
+    return `You are an interview coach. Prepare this candidate for an interview.
+
+Job: ${jobLine}
+Candidate's resume/experience: ${resumeBrief()}${researchCtx}
+
+Respond in PLAIN TEXT, no markdown symbols, max 280 words, exactly these sections:
+LIKELY QUESTIONS: the 5 most likely questions for this specific role, each with a one-line answer angle based on THEIR experience
+STORIES TO PREPARE: 2 experiences from their resume to shape into stories (name the experience, say what point it should prove)
+YOUR WEAK SPOT: the one question they should fear most, and how to handle it honestly
+ASK THEM: 3 sharp questions to ask the interviewer${refineCtx}`;
+  }
+
+  return `Write a short application message (under 120 words) for this job seeker. Plain, direct, specific — no buzzwords, no "I am writing to express my interest", no flattery. Lead with their most relevant strength for THIS role. End with one clear ask.
+
+Job: ${jobLine}
+Candidate's target: ${p.role}
+Candidate's resume/experience: ${resumeBrief() === "not provided" ? "not provided — keep it general but concrete" : resumeBrief()}${researchCtx}${refineCtx}
+
+Respond with ONLY the message text. No subject line, no preamble.`;
+}
+
+function renderMatchScore(body, m) {
+  const cur = Math.max(0, Math.min(100, Number(m.current) || 0));
+  const proj = Math.max(cur, Math.min(95, Number(m.projected) || cur));
+  const breakdown = Array.isArray(m.breakdown) ? m.breakdown : [];
+  const changes = Array.isArray(m.changes) ? m.changes : [];
+
+  body.innerHTML = `
+    <div class="delta">
+      <div><div class="big now">${cur}%</div><div class="dlbl">Current match</div></div>
+      <div class="arrow">→</div>
+      <div><div class="big then">${proj}%</div><div class="dlbl">After changes</div></div>
+    </div>
+    <div class="breakdown">
+      ${breakdown.map(b => {
+        const pct = Math.max(0, Math.min(100, Number(b.pct) || 0));
+        return `<div class="bk-row">
+          <div>${esc(b.area)}</div>
+          <div class="bk-bar"><span style="width:${pct}%"></span></div>
+          <div class="bk-pct">${pct}%</div>
+          <div class="bk-note">${esc(b.note)}</div>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="fixes">
+      ${changes.map(c => `<div class="fix-row"><span class="gain">+${Math.max(0, Number(c.gain) || 0)}%</span><span>${esc(c.fix)}</span></div>`).join("")}
+    </div>
+    ${m.note ? `<p style="margin-top:10px;font-size:13px;color:var(--warn)">${esc(m.note)}</p>` : ""}
+  `;
+}
+
+async function runAction(card, btn, j, key, isRegen) {
+  const p = S.profile;
+  if ((key === "tailor" || key === "prep" || key === "matchscore") && !p.resume) {
+    showError("Add your resume in the profile section first — this analysis needs your real background to work with.");
+    document.getElementById("resume").focus();
+    return;
+  }
+  clearError();
+
+  const out = card.querySelector(`.out[data-out="${key}"]`);
+  const body = out.querySelector(".out-body");
+  const refineBox = out.querySelector(".refine-inline");
+  const regen = out.querySelector(".regen");
+
+  btn.disabled = true;
+  regen.disabled = true;
+  out.classList.add("on");
+  btn.classList.add("open");
+  btn.setAttribute("aria-expanded", "true");
+  body.textContent = key === "research" ? "Searching public sources…" : "Analysing…";
+
+  try {
+    const text = await callClaude(buildActionPrompt(j, key), key === "research");
+    if (key === "matchscore") {
+      const m = extractJSON(text, "changes");
+      j.outputs.matchscore = "Current match " + m.current + "%, projected " + m.projected + "% after: " +
+        (Array.isArray(m.changes) ? m.changes.map(c => c.fix).join("; ") : "");
+      j.outputs.matchscoreRendered = true;
+      renderMatchScore(body, m);
+    } else {
+      j.outputs[key] = text;
+      body.textContent = text || "Nothing returned — try again.";
+      refineBox.style.display = "flex";
+    }
+    btn.classList.add("done");
+  } catch (err) {
+    body.textContent = "Failed: " + err.message + " — use Regenerate to retry.";
+  } finally {
+    btn.disabled = false;
+    regen.disabled = false;
+  }
+}
+
+async function refineOutput(card, j, key, input, rbtn) {
+  const note = input.value.trim();
+  if (!note) { input.focus(); return; }
+  const out = card.querySelector(`.out[data-out="${key}"]`);
+  const body = out.querySelector(".out-body");
+  const previous = j.outputs[key] || "";
+
+  rbtn.disabled = true;
+  rbtn.textContent = "…";
+  try {
+    const text = await callClaude(buildActionPrompt(j, key, note, previous), key === "research");
+    j.outputs[key] = text;
+    body.textContent = text || "Nothing returned — try again.";
+    input.value = "";
+  } catch (err) {
+    body.textContent = previous + "\n\n[Refine failed: " + err.message + "]";
+  } finally {
+    rbtn.disabled = false;
+    rbtn.textContent = "Refine";
+  }
+}
+
+/* ================= tracker ================= */
+const STATUSES = ["Saved", "Applied", "Interview", "Offer", "Rejected", "No response"];
+
+async function loadTracker() {
+  try {
+    const raw = await storeGet(STORE_KEY);
+    S.tracked = raw ? JSON.parse(raw) : [];
+  } catch (e) { S.tracked = []; }
+  renderTracker();
+}
+
+async function saveTracker() {
+  try { await storeSet(STORE_KEY, JSON.stringify(S.tracked)); }
+  catch (e) { console.error("Save failed", e); }
+}
+
+async function trackJob(btn, j) {
+  const exists = S.tracked.some(t => t.title === j.title && t.company === j.company);
+  if (exists) { btn.textContent = "Tracked ✓"; btn.classList.add("done"); return; }
+  S.tracked.unshift({
+    id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+    title: j.title,
+    company: j.company,
+    source: j.source || "",
+    url: j.url || "",
+    date: new Date().toISOString().slice(0, 10),
+    status: "Applied"
+  });
+  await saveTracker();
+  renderTracker();
+  btn.textContent = "Tracked ✓";
+  btn.classList.add("done");
+}
+
+function renderTracker() {
+  const list = document.getElementById("trackList");
+  const empty = document.getElementById("trackEmpty");
+  const stats = document.getElementById("stats");
+  list.innerHTML = "";
+
+  const n = S.tracked.length;
+  empty.style.display = n ? "none" : "block";
+
+  const count = st => S.tracked.filter(t => t.status === st).length;
+  const applied = S.tracked.filter(t => t.status !== "Saved").length;
+  const interviews = count("Interview") + count("Offer");
+  const rate = applied ? Math.round((interviews / applied) * 100) : 0;
+
+  stats.innerHTML = n ? `
+    <div class="stat"><div class="n">${applied}</div><div class="l">Applied</div></div>
+    <div class="stat"><div class="n">${interviews}</div><div class="l">Interviews</div></div>
+    <div class="stat"><div class="n">${rate}%</div><div class="l">Interview rate</div></div>
+    <div class="stat"><div class="n">${count("Rejected") + count("No response")}</div><div class="l">Dead</div></div>
+  ` : "";
+
+  S.tracked.forEach(t => {
+    const row = document.createElement("div");
+    row.className = "track-row";
+    row.innerHTML = `
+      <div>
+        <div class="t-title">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</div>
+        <div class="t-co">${esc(t.company)} · ${esc(t.date)}${t.source ? " · " + esc(t.source) : ""}</div>
+      </div>
+      <select>${STATUSES.map(s => `<option${s === t.status ? " selected" : ""}>${s}</option>`).join("")}</select>
+      <button class="del" title="Remove">×</button>
+    `;
+    row.querySelector("select").addEventListener("change", async e => {
+      t.status = e.target.value;
+      await saveTracker();
+      renderTracker();
+    });
+    row.querySelector("button.del").addEventListener("click", async () => {
+      S.tracked = S.tracked.filter(x => x.id !== t.id);
+      await saveTracker();
+      renderTracker();
+    });
+    list.appendChild(row);
+  });
+}
+
+/* ================= Search HQ analysis ================= */
+function hqShow(text) {
+  const box = document.getElementById("hqOut");
+  box.textContent = text;
+  box.classList.add("on");
+}
+
+async function diagnose() {
+  const btn = document.getElementById("diagnoseBtn");
+  if (!S.tracked.length) { hqShow("Track at least a few applications first — the diagnosis reads your actual log."); return; }
+
+  const applied = S.tracked.filter(t => t.status !== "Saved");
+  const summary = {
+    total: applied.length,
+    interviews: S.tracked.filter(t => ["Interview", "Offer"].includes(t.status)).length,
+    rejected: S.tracked.filter(t => t.status === "Rejected").length,
+    noResponse: S.tracked.filter(t => t.status === "No response").length,
+    pending: S.tracked.filter(t => t.status === "Applied").length,
+    roles: [...new Set(S.tracked.map(t => t.title))].slice(0, 12),
+    dateRange: S.tracked.length ? S.tracked[S.tracked.length - 1].date + " to " + S.tracked[0].date : ""
+  };
+
+  btn.disabled = true;
+  btn.textContent = "Diagnosing…";
+  hqShow("Reading your application log…");
+  try {
+    const text = await callClaude(`You are a job search diagnostician. Analyse this candidate's actual application log and tell them why they're not converting — direct, specific, no platitudes.
+
+Application log summary:
+- Applications sent: ${summary.total} (${summary.dateRange})
+- Interviews landed: ${summary.interviews}
+- Rejected: ${summary.rejected} | No response: ${summary.noResponse} | Still pending: ${summary.pending}
+- Role titles applied to: ${summary.roles.join(", ")}
+
+Candidate's target: ${S.profile ? S.profile.role : "not set"}
+Candidate's resume: ${resumeBrief()}
+
+Respond in PLAIN TEXT, no markdown symbols, max 250 words, exactly these sections:
+THE NUMBERS: what their conversion rate actually says vs typical (1-2 lines, be honest if sample is too small to judge)
+REASON 1 / REASON 2 / REASON 3: the three most likely reasons they're not getting responses, each with a specific fix (look at role spread — scattered? seniority mismatch? volume vs targeting?)
+DO THIS WEEK: the single highest-leverage action`, false);
+    hqShow(text);
+  } catch (err) {
+    hqShow("Diagnosis failed: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Diagnose my search";
+  }
+}
+
+async function roleStrategy() {
+  const btn = document.getElementById("strategyBtn");
+  if (!S.profile || !S.profile.resume) {
+    hqShow("Fill in your target role and add your resume above first — the strategy analysis needs your real background.");
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Analysing…";
+  hqShow("Checking your profile against live market demand…");
+  try {
+    const text = await callClaude(`You are a career strategist. Assess whether this candidate is targeting the right roles, using their real background and current market demand.
+
+Their stated target: ${S.profile.role} in ${S.profile.loc}
+Their resume: ${resumeBrief()}
+${S.tracked.length ? "Roles they've actually applied to: " + [...new Set(S.tracked.map(t => t.title))].slice(0, 10).join(", ") : ""}
+
+Use web search (1-2 searches) to check current demand in ${S.profile.loc} for their target role and adjacent roles.
+
+Respond in PLAIN TEXT, no markdown symbols, max 250 words, exactly these sections:
+VERDICT: are they targeting the right roles — direct yes/no/partially with one-line reason
+BETTER-ODDS ROLES: 3 role types where their existing experience converts better, each with why (based on their actual resume, not fantasy)
+DEMAND CHECK: what current listings volume suggests about each direction (1-2 lines)
+UNLOCK: the 1-2 skills or certs that would most expand their options, with realistic time to acquire
+STRAIGHT TALK: one honest line about the trade-off they're facing
+
+Rules: base everything on their real resume. Never cite made-up statistics or fake sample sizes — reason from their profile and what search shows.`, true);
+    hqShow(text);
+  } catch (err) {
+    hqShow("Analysis failed: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Am I targeting the right roles?";
+  }
+}
+
+/* ================= keyboard & init ================= */
+document.getElementById("role").addEventListener("keydown", e => {
+  if (e.key === "Enter") analyze();
+});
+document.getElementById("refineInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") refineSearch();
+});
+
+// live resume word count
+const resumeEl = document.getElementById("resume");
+function updateResumeCount() {
+  const n = resumeEl.value.trim() ? resumeEl.value.trim().split(/\s+/).length : 0;
+  const el = document.getElementById("resumeCount");
+  el.textContent = n ? "≈ " + n + " words" : "";
+}
+resumeEl.addEventListener("input", updateResumeCount);
+
+// restore profile from last session
+(async function restoreProfile() {
+  try {
+    const raw = await storeGet(PROFILE_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (p.role && !document.getElementById("role").value) document.getElementById("role").value = p.role;
+    if (p.resume && !resumeEl.value) resumeEl.value = p.resume;
+    if (p.salary && !document.getElementById("salary").value) document.getElementById("salary").value = p.salary;
+    if (p.loc) document.getElementById("loc").value = p.loc;
+    updateResumeCount();
+    const status = document.getElementById("uploadStatus");
+    if (p.resume) {
+      status.textContent = "✓ Profile restored from your last session";
+      status.className = "upload-status ok";
+    }
+  } catch (e) { /* no saved profile */ }
+})();
+
+loadTracker();
+</script>
+</body>
+</html>
