@@ -1,0 +1,12 @@
+{
+  "minimum_salary": 5000,
+  "employment_types": ["Full Time"],
+  "job_functions": ["Information Technology"],
+  "responsive_companies": true,
+  "government_support": ["All available"],
+  "flexible_work_arrangements": ["Telecommuting"],
+  "job_levels": ["Professional"],
+  "locations": ["Central"],
+  "posted_by": ["Direct Employers"],
+  "sort_by": "Date Posted"
+}

@@ -1,0 +1,5 @@
+profile/
+output/*.json
+exploration/*.html
+exploration/*.png
+__pycache__/

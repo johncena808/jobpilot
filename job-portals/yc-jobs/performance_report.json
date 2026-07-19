@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-07-19T15:45:31.554288+00:00",
+  "portal": "yc-jobs",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 90,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 3.905,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.workatastartup.com/jobs?query=software+engineer\n[INFO] Extracted 20 results",
+      "warnings": [
+        "React-rendered content; results depend on page render state"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 4.673,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.workatastartup.com/jobs?query=data+scientist\n[INFO] Extracted 20 results",
+      "warnings": [
+        "React-rendered content; results depend on page render state"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 4.902,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.workatastartup.com/jobs?query=financial+analyst\n[INFO] Extracted 20 results",
+      "warnings": [
+        "React-rendered content; results depend on page render state"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://www.workatastartup.com/companies/onesignal",
+      "elapsed_seconds": 5.194,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "OneSignal(S11)",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.workatastartup.com/companies/onesignal\n[INFO] Detail extraction complete",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "job_url": "https://www.workatastartup.com/companies/onesignal",
+      "elapsed_seconds": 5.18,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "OneSignal(S11)",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.workatastartup.com/companies/onesignal\n[INFO] Detail extraction complete",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "job_url": "https://www.workatastartup.com/companies/onesignal",
+      "elapsed_seconds": 5.625,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "OneSignal(S11)",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.workatastartup.com/companies/onesignal\n[INFO] Detail extraction complete",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    }
+  ],
+  "summary": {
+    "total_seconds": 29.48,
+    "search_attempts": 3,
+    "search_passed": 3,
+    "search_no_results": 0,
+    "search_failed": 0,
+    "search_total_seconds": 13.48,
+    "search_average_seconds": 4.493,
+    "detail_attempts": 3,
+    "detail_passed": 3,
+    "detail_failed": 0,
+    "detail_not_run": 0,
+    "detail_total_seconds": 15.999,
+    "detail_average_seconds": 5.333
+  }
+}

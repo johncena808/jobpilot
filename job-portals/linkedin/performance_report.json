@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-07-19T15:36:02.575194+00:00",
+  "portal": "linkedin",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 7.253,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.linkedin.com/jobs/search/?keywords=software+engineer&location=Singapore\n[INFO] Search results loaded\n[INFO] Found 1000 results\n[INFO] Found 70 job cards",
+      "warnings": []
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 6.589,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.linkedin.com/jobs/search/?keywords=data+scientist&location=Singapore\n[INFO] Search results loaded\n[INFO] Found 2000 results\n[INFO] Found 60 job cards",
+      "warnings": []
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 6.647,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.linkedin.com/jobs/search/?keywords=financial+analyst&location=Singapore\n[INFO] Search results loaded\n[INFO] Found 1000 results\n[INFO] Found 60 job cards",
+      "warnings": []
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://sg.linkedin.com/jobs/view/software-engineer-at-lrdtech-4412741783",
+      "elapsed_seconds": 4.146,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Software Engineer",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://sg.linkedin.com/jobs/view/software-engineer-at-lrdtech-4412741783\n[INFO] Job detail loaded",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "job_url": "https://sg.linkedin.com/jobs/view/data-scientist-at-astek-4437637461",
+      "elapsed_seconds": 3.879,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Data Scientist",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://sg.linkedin.com/jobs/view/data-scientist-at-astek-4437637461\n[INFO] Job detail loaded",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "job_url": "https://sg.linkedin.com/jobs/view/senior-analyst-associate-finance-treasury-contract-at-maybank-investment-banking-group-4437267357",
+      "elapsed_seconds": 4.209,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Senior Analyst/Associate, Finance Treasury (Contract)",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://sg.linkedin.com/jobs/view/senior-analyst-associate-finance-treasury-contract-at-maybank-investment-banking-group-4437267357\n[INFO] Job detail loaded",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    }
+  ],
+  "summary": {
+    "total_seconds": 32.724,
+    "search_attempts": 3,
+    "search_passed": 3,
+    "search_no_results": 0,
+    "search_failed": 0,
+    "search_total_seconds": 20.489,
+    "search_average_seconds": 6.83,
+    "detail_attempts": 3,
+    "detail_passed": 3,
+    "detail_failed": 0,
+    "detail_not_run": 0,
+    "detail_total_seconds": 12.234,
+    "detail_average_seconds": 4.078,
+    "unique_search_results_with_urls": 60
+  }
+}

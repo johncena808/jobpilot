@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-07-19T15:27:30.233232+00:00",
+  "portal": "csa-careers",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 7.187,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "",
+      "warnings": []
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 6.252,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "",
+      "warnings": []
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 7.216,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 20,
+      "stderr": "",
+      "warnings": []
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://jobs.careers.gov.sg/jobs/hrp/14748618/005056a3-53e2-1fd1-a09d-ff173ec77402",
+      "elapsed_seconds": 6.186,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Snr Cybersecurity Consultant / Mgr (Protective DNS), Safer Cyberspace Division",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "job_url": "https://jobs.careers.gov.sg/jobs/hrp/14748618/005056a3-53e2-1fd1-a09d-ff173ec77402",
+      "elapsed_seconds": 6.311,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Snr Cybersecurity Consultant / Mgr (Protective DNS), Safer Cyberspace Division",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "job_url": "https://jobs.careers.gov.sg/jobs/hrp/14748618/005056a3-53e2-1fd1-a09d-ff173ec77402",
+      "elapsed_seconds": 6.617,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Snr Cybersecurity Consultant / Mgr (Protective DNS), Safer Cyberspace Division",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    }
+  ],
+  "summary": {
+    "total_seconds": 39.769,
+    "search_attempts": 3,
+    "search_passed": 3,
+    "search_no_results": 0,
+    "search_failed": 0,
+    "search_total_seconds": 20.655,
+    "search_average_seconds": 6.885,
+    "detail_attempts": 3,
+    "detail_passed": 3,
+    "detail_failed": 0,
+    "detail_not_run": 0,
+    "detail_total_seconds": 19.114,
+    "detail_average_seconds": 6.371,
+    "unique_search_results_with_urls": 20
+  }
+}

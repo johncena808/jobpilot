@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-07-19T15:25:51.666473+00:00",
+  "portal": "cimb-careers",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 9.983,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 3,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/requisitions?keyword=software+engineer&mode=location\n[INFO] Found 3 job cards",
+      "warnings": []
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 8.936,
+      "exit_code": 0,
+      "status": "no_results",
+      "result_count": 0,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/requisitions?keyword=data+scientist&mode=location\n[INFO] Found 0 job cards",
+      "warnings": []
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 9.017,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 2,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/requisitions?keyword=financial+analyst&mode=location\n[INFO] Found 2 job cards",
+      "warnings": []
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/job/35369/?keyword=software+engineer&mode=location",
+      "elapsed_seconds": 8.5,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Head of Enterprise Architecture, Cloud and Data Platforms SG",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/job/35369/?keyword=software+engineer&mode=location",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    },
+    {
+      "bundle": "finance-and-risk",
+      "job_url": "https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/job/36340/?keyword=financial+analyst&mode=location",
+      "elapsed_seconds": 8.565,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "CDD Operations Analyst - Non-Retail SG",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/job/36340/?keyword=financial+analyst&mode=location",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    }
+  ],
+  "summary": {
+    "total_seconds": 45.002,
+    "search_attempts": 3,
+    "search_passed": 2,
+    "search_no_results": 1,
+    "search_failed": 0,
+    "search_total_seconds": 27.936,
+    "search_average_seconds": 9.312,
+    "detail_attempts": 2,
+    "detail_passed": 2,
+    "detail_failed": 0,
+    "detail_not_run": 1,
+    "detail_total_seconds": 17.065,
+    "detail_average_seconds": 8.532,
+    "unique_search_results_with_urls": 5
+  }
+}

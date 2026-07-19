@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-07-19T15:32:42.208477+00:00",
+  "portal": "hsbc-careers",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 0.088,
+      "exit_code": 1,
+      "status": "failed",
+      "result_count": 0,
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\prasa\\Documents\\Github\\jobpilot\\job-portals\\hsbc-careers\\jobsearch.py\", line 8, in <module>\n    from shared import SearchOutput, add_shared_args, emit_json, parse_filters\nModuleNotFoundError: No module named 'shared'",
+      "error": "ValueError: empty stdout"
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 0.086,
+      "exit_code": 1,
+      "status": "failed",
+      "result_count": 0,
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\prasa\\Documents\\Github\\jobpilot\\job-portals\\hsbc-careers\\jobsearch.py\", line 8, in <module>\n    from shared import SearchOutput, add_shared_args, emit_json, parse_filters\nModuleNotFoundError: No module named 'shared'",
+      "error": "ValueError: empty stdout"
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 0.085,
+      "exit_code": 1,
+      "status": "failed",
+      "result_count": 0,
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\prasa\\Documents\\Github\\jobpilot\\job-portals\\hsbc-careers\\jobsearch.py\", line 8, in <module>\n    from shared import SearchOutput, add_shared_args, emit_json, parse_filters\nModuleNotFoundError: No module named 'shared'",
+      "error": "ValueError: empty stdout"
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    },
+    {
+      "bundle": "data-and-ai",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    },
+    {
+      "bundle": "finance-and-risk",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    }
+  ],
+  "summary": {
+    "total_seconds": 0.26,
+    "search_attempts": 3,
+    "search_passed": 0,
+    "search_no_results": 0,
+    "search_failed": 3,
+    "search_total_seconds": 0.259,
+    "search_average_seconds": 0.086,
+    "detail_attempts": 0,
+    "detail_passed": 0,
+    "detail_failed": 0,
+    "detail_not_run": 3,
+    "detail_total_seconds": 0,
+    "detail_average_seconds": 0.0,
+    "unique_search_results_with_urls": 0
+  }
+}

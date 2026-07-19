@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-07-19T15:31:33.814319+00:00",
+  "portal": "grabjobs-singapore",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 6.381,
+      "exit_code": 0,
+      "status": "no_results",
+      "result_count": 0,
+      "stderr": "",
+      "warnings": [
+        "Site blocked by Cloudflare — no results extracted"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 6.179,
+      "exit_code": 0,
+      "status": "no_results",
+      "result_count": 0,
+      "stderr": "",
+      "warnings": [
+        "Site blocked by Cloudflare — no results extracted"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 7.06,
+      "exit_code": 0,
+      "status": "no_results",
+      "result_count": 0,
+      "stderr": "",
+      "warnings": [
+        "Site blocked by Cloudflare — no results extracted"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    },
+    {
+      "bundle": "data-and-ai",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    },
+    {
+      "bundle": "finance-and-risk",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    }
+  ],
+  "summary": {
+    "total_seconds": 19.621,
+    "search_attempts": 3,
+    "search_passed": 0,
+    "search_no_results": 3,
+    "search_failed": 0,
+    "search_total_seconds": 19.62,
+    "search_average_seconds": 6.54,
+    "detail_attempts": 0,
+    "detail_passed": 0,
+    "detail_failed": 0,
+    "detail_not_run": 3,
+    "detail_total_seconds": 0,
+    "detail_average_seconds": 0.0,
+    "unique_search_results_with_urls": 0
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-07-19T15:34:37.740215+00:00",
+  "portal": "jobstreet-singapore",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 8.045,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 30,
+      "stderr": "",
+      "warnings": []
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 7.682,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 30,
+      "stderr": "",
+      "warnings": []
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 7.011,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 30,
+      "stderr": "",
+      "warnings": []
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://sg.jobstreet.com/job/85003778?type=standard&ref=search-standalone&origin=cardTitle#sol=382b1d3d8f4e5fec0876d05fb614718da3467944",
+      "elapsed_seconds": 7.015,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "CLASS 4 DRIVER NEEDED AT JURONG AREA! [CCL]",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "job_url": "https://sg.jobstreet.com/job/85003778?type=standard&ref=search-standalone&origin=cardTitle#sol=5ea9b1b551f2d78850ddd4cb2f715f4606bbc4a4",
+      "elapsed_seconds": 7.196,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "CLASS 4 DRIVER NEEDED AT JURONG AREA! [CCL]",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "job_url": "https://sg.jobstreet.com/job/85003778?type=standard&ref=search-standalone&origin=cardTitle#sol=317d35e877757dd6ecb6c1444514b6b0488f7db2",
+      "elapsed_seconds": 6.74,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "CLASS 4 DRIVER NEEDED AT JURONG AREA! [CCL]",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    }
+  ],
+  "summary": {
+    "total_seconds": 43.69,
+    "search_attempts": 3,
+    "search_passed": 3,
+    "search_no_results": 0,
+    "search_failed": 0,
+    "search_total_seconds": 22.738,
+    "search_average_seconds": 7.579,
+    "detail_attempts": 3,
+    "detail_passed": 3,
+    "detail_failed": 0,
+    "detail_not_run": 0,
+    "detail_total_seconds": 20.951,
+    "detail_average_seconds": 6.984,
+    "unique_search_results_with_urls": 90
+  }
+}

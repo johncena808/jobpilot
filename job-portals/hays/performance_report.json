@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-07-19T15:32:41.947936+00:00",
+  "portal": "hays",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 10.141,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 10,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.hays.com.sg/job-search/software-engineer-jobs?q=software+engineer\n[INFO] Found 10 job links",
+      "warnings": []
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 8.323,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 10,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.hays.com.sg/job-search/data-scientist-jobs?q=data+scientist\n[INFO] Found 10 job links",
+      "warnings": []
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 16.391,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 10,
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.hays.com.sg/job-search/financial-analyst-jobs?q=financial+analyst\n[INFO] Found 10 job links",
+      "warnings": []
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://www.hays.com.sg/job-detail/senior-software-engineer-%2528fullstack-test-automation%2529-singapore_1288458?q=Software%20Engineer&location=&applyId=JOB_5171000&jobSource=HaysGCJ&isSponsored=N&specialismId=&subSpecialismId=&jobName=projects/mineral-balm-174308/tenants/ab5d683d-f9a5-4b85-bfe0-eb74881e24cf/jobs/138194722815386310&lang=en",
+      "elapsed_seconds": 10.915,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Senior Software Engineer (Fullstack & Test Automation)",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.hays.com.sg/job-detail/senior-software-engineer-%2528fullstack-test-automation%2529-singapore_1288458?q=Software%20Engineer&location=&applyId=JOB_5171000&jobSource=HaysGCJ&isSponsored=N&specialismId=&subSpecialismId=&jobName=projects/mineral-balm-174308/tenants/ab5d683d-f9a5-4b85-bfe0-eb74881e24cf/jobs/138194722815386310&lang=en",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "job_url": "https://www.hays.com.sg/job-detail/senior-data-scientist-singapore_1288482?q=Data%20Scientist&location=&applyId=JOB_5171646&jobSource=HaysGCJ&isSponsored=N&specialismId=&subSpecialismId=&jobName=projects/mineral-balm-174308/tenants/ab5d683d-f9a5-4b85-bfe0-eb74881e24cf/jobs/140883244567405254&lang=en",
+      "elapsed_seconds": 11.192,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Senior Data Scientist",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.hays.com.sg/job-detail/senior-data-scientist-singapore_1288482?q=Data%20Scientist&location=&applyId=JOB_5171646&jobSource=HaysGCJ&isSponsored=N&specialismId=&subSpecialismId=&jobName=projects/mineral-balm-174308/tenants/ab5d683d-f9a5-4b85-bfe0-eb74881e24cf/jobs/140883244567405254&lang=en",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "job_url": "https://www.hays.com.sg/job-detail/india-equity-analyst-singapore_1283021?q=Financial%20Analyst&location=&applyId=JOB_5155231&jobSource=HaysGCJ&isSponsored=N&specialismId=&subSpecialismId=&jobName=projects/mineral-balm-174308/tenants/ab5d683d-f9a5-4b85-bfe0-eb74881e24cf/jobs/84458853839577798&lang=en",
+      "elapsed_seconds": 11.169,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "India Equity Analyst",
+      "stderr": "[INFO] Launching browser (headless=True)\n[INFO] Navigating to https://www.hays.com.sg/job-detail/india-equity-analyst-singapore_1283021?q=Financial%20Analyst&location=&applyId=JOB_5155231&jobSource=HaysGCJ&isSponsored=N&specialismId=&subSpecialismId=&jobName=projects/mineral-balm-174308/tenants/ab5d683d-f9a5-4b85-bfe0-eb74881e24cf/jobs/84458853839577798&lang=en",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    }
+  ],
+  "summary": {
+    "total_seconds": 68.132,
+    "search_attempts": 3,
+    "search_passed": 3,
+    "search_no_results": 0,
+    "search_failed": 0,
+    "search_total_seconds": 34.855,
+    "search_average_seconds": 11.618,
+    "detail_attempts": 3,
+    "detail_passed": 3,
+    "detail_failed": 0,
+    "detail_not_run": 0,
+    "detail_total_seconds": 33.276,
+    "detail_average_seconds": 11.092,
+    "unique_search_results_with_urls": 30
+  }
+}
