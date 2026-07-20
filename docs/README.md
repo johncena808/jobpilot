@@ -1,0 +1,51 @@
+# JobPilot Product Delivery Workspace
+
+## Purpose
+
+This is the single documentation workspace for taking JobPilot from evidence to a measured release. It is deliberately organised around the development lifecycle, not around the previous HTML prototype or individual engineering specialisms.
+
+```text
+01 Analysis and research
+  -> 02 Ideation and scope
+  -> 03 Design
+  -> 04 Delivery
+  -> 05 Quality and operations
+  -> 06 Evaluation
+```
+
+`00-governance` applies at every stage. `99-archive` contains explicitly superseded material only.
+
+## Current phase
+
+**Phase:** 01 — Analysis and research
+**Gate owner:** unassigned
+**Next decision:** agree the initial user segment, the problem to investigate, and the discovery research plan.
+
+## Documentation rules
+
+- Evidence is not a decision; a decision is not a specification; a specification is not proof of delivery.
+- Start a new active artefact from [`_templates`](./_templates/README.md) and give it an ID when its category requires one.
+- Link to upstream evidence and downstream work. Do not copy the same facts into multiple documents.
+- Never commit resumes, application records, interview recordings, portal credentials, API keys, raw personal data, or production logs.
+- Source-adapter status, executable schemas, tests, fixtures, CI workflows, and generated reports stay with the code that owns them. This workspace records policy, decisions, intent, and release evidence.
+
+## Stage gates
+
+| Gate | Required decision |
+|---|---|
+| Research -> scope | A primary user segment, evidence-backed need and journey, source constraints, and a problem worth solving are recorded. |
+| Scope -> design | The MVP outcome, exclusions, measures, risks, and accountable decision are approved. |
+| Design -> delivery | The journey, acceptance rules, contracts, safety boundaries, and quality baseline are buildable. |
+| Delivery -> beta | Each vertical slice has executable evidence, accessible behaviour, privacy-safe telemetry, and degraded/rollback behaviour. |
+| Evaluation -> release | Opt-in user evidence and operational evidence support a release, iteration, or stop decision. |
+
+## Cross-discipline handoff
+
+Every delivery slice links this chain:
+
+```text
+NEED -> DEC -> journey/screen -> ADR/contract -> SLICE
+-> acceptance evidence -> telemetry/degradation -> release decision
+```
+
+This is the common handoff for product, frontend, backend, AI, data, architecture, test, CI/CD, and operations work.
