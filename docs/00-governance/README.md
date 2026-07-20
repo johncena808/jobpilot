@@ -1,0 +1,11 @@
+# 00 — Governance
+
+Rules and decisions that apply throughout the lifecycle. This is not a substitute for stage-specific work.
+
+- [`documentation-rules.md`](./documentation-rules.md): authority, status, naming, and review rules.
+- [`glossary.md`](./glossary.md): shared language.
+- [`decision-register.md`](./decision-register.md): index of accepted decisions.
+- [`evidence-policy.md`](./evidence-policy.md): evidence hierarchy and research-data rules.
+- [`product-guardrails.md`](./product-guardrails.md): human-control and user-safety constraints.
+- [`source-policy.md`](./source-policy.md): source approval and provenance policy.
+- [`idea-park.md`](./idea-park.md): safe, non-binding capture for untriaged ideas.
