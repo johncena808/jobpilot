@@ -4,6 +4,8 @@ Learn the user problem and constraints before choosing a solution. This phase is
 
 **Exit gate:** an evidence-backed primary user segment, need, current journey, source constraints, and problem statement are accepted for scope work.
 
+**Execution status:** research and synthesis are complete within the desk-research boundary. The decision inputs are `ready-for-governance-review`, not approved. Start with the [research synthesis](./04-synthesis-and-decision-inputs/research-synthesis.md).
+
 - [`problem-brief.md`](./problem-brief.md)
 - [`research-plan.md`](./research-plan.md)
 - [`00-research-operations/`](./00-research-operations/README.md)

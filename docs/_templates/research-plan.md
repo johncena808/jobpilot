@@ -1,5 +1,5 @@
 ---
-id: RES-001
+id: RES-XXX
 status: draft
 owner: unassigned
 last-reviewed: YYYY-MM-DD

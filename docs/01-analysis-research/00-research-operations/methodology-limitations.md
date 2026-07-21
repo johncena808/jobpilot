@@ -1,7 +1,7 @@
 ---
 id: OPS-METHOD-001
-status: draft
-owner: unassigned
+status: reviewed
+owner: research-lead
 last-reviewed: 2026-07-21
 authority: research-operations
 links:

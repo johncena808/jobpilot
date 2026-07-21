@@ -8,6 +8,7 @@ This folder bridges research into `02-ideation-scope`. Only evidence-backed find
 - [singapore-industry-comparison.md](./singapore-industry-comparison.md)
 - [portal-field-matrix.md](./portal-field-matrix.md)
 - [research-synthesis.md](./research-synthesis.md)
+- [singapore-jobpilot-research-report.md](./singapore-jobpilot-research-report.md) - populated detailed research report; editorial and governance review pending
 - [evidence-gaps.md](./evidence-gaps.md)
 - [dec-001-segment-and-problem.md](./dec-001-segment-and-problem.md)
 - [dec-002-source-policy.md](./dec-002-source-policy.md)

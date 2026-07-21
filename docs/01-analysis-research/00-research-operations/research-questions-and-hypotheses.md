@@ -1,7 +1,7 @@
 ---
 id: OPS-RQ-001
-status: draft
-owner: unassigned
+status: executed
+owner: research-lead
 last-reviewed: 2026-07-21
 authority: research-operations
 links:
@@ -71,3 +71,33 @@ links:
 |---|---|---|---|
 | RQ-015 | Which Singapore sources are permitted, attributable, fresh enough, and technically viable? | Some existing adapters may be useful technically but not approved as sources. | `SRC-` cards and source policy review. |
 | RQ-016 | What privacy, provenance, accessibility, security, AI, and failure requirements follow from the evidence? | Human control and provenance should shape the first scope. | Data/provenance notes, guardrail review, and safety studies. |
+
+## Execution Outcome Matrix
+
+| Research question | Primary answer or artifact | Outcome |
+|---|---|---|
+| RQ-001 | [Singapore market evidence map](../01-public-evidence/market-and-industry/singapore-market-evidence-map.md) | Current demand coexists with uncertainty, restructuring, experience variation and sector differences; no hiring prediction is supported. |
+| RQ-002 | Market map and [stakeholder profiles](../02-structured-studies/stakeholder-profiles/README.md) | WSG, SkillsFuture, e2i, career centres, Jobs and Skills Centres, Careers@Gov, SG Enable and other public supports already address parts of the workflow. |
+| RQ-003 | [Coverage matrix](./coverage-matrix.md) | All six clusters have adequate market and purposive listing context; workflow depth is uneven. |
+| RQ-004 | [Portal field matrix](../04-synthesis-and-decision-inputs/portal-field-matrix.md) | Common, variable and rare-critical fields are identified from 36 surfaces; missingness must stay visible. |
+| RQ-005 | [36-listing sample](../02-structured-studies/listing-taxonomy/listing-sample-36.md) | Source type changes field detail, identity, freshness and application route; sample is purposive. |
+| RQ-006 | Portal field matrix and [freshness/identity finding](../03-findings/portal-and-listing-structure/FIND-PORTAL-003-freshness-identity.md) | Source, URL/ID, retrieval, availability and explicit unknown are required product concepts. |
+| RQ-007 | [Application and interview map](../02-structured-studies/application-and-interview-maps/application-and-interview-map.md) | Application routes fragment and hiring stages are optional/repeatable; only user/verified receipt confirms submission. |
+| RQ-008 | [Resume and ATS catalogue](../02-structured-studies/resume-and-ats-catalogue/resume-and-ats-practice-catalogue.md) | Truthful/relevant tailoring is documented; universal ATS scores, thresholds and file rules are unsupported. |
+| RQ-009 | Resume/ATS catalogue and public fair-recruitment evidence | Job-related skills, experience, clarity and truthful evidence matter publicly; hidden recruiter weights remain unknown. |
+| RQ-010 | Application/interview map | Screening, assessments, interviews, checks and document needs vary by role, employer and sector. |
+| RQ-011 | [Interview-stage finding](../03-findings/interview-processes/FIND-interview-stage-variation.md) | A common vocabulary is possible, but no universal sequence is supported. |
+| RQ-012 | [Time and effort ledger](../02-structured-studies/time-and-effort-claim-ledger/time-and-effort-claim-ledger.md) | No defensible Singapore average for tailoring, form entry, preparation or AI correction was found. |
+| RQ-013 | [Singapore AI evidence](../01-public-evidence/ai-and-job-seeking/EVID-20260721-singapore-ai-job-search.md) and [provider review](../02-structured-studies/data-provenance-quality-and-safety/ai-provider-review.md) | AI assistance use cases exist, but benefit, trust and net review burden remain unproven. |
+| RQ-014 | [AI effectiveness finding](../03-findings/ai-time-effort-and-trust/FIND-ai-effectiveness-remains-unproven.md) | Time-saving, ATS-passing and employment-outcome claims are unsupported. |
+| RQ-015 | [DEC-002](../04-synthesis-and-decision-inputs/dec-002-source-policy.md) and [technical readiness](../02-structured-studies/data-provenance-quality-and-safety/technical-readiness-and-evaluation.md) | No automated third-party live-listing source is `approved_launch`; executable adapters are not launch readiness. |
+| RQ-016 | [Data, provenance, quality and safety studies](../02-structured-studies/data-provenance-quality-and-safety/README.md) | Minimal data, provenance states, human checkpoints, WCAG, security, semantic validation and visible degradation bound the first scope. |
+| RQ-017 | [Candidate API/feed scan](../02-structured-studies/job-source-api-and-feed-review/candidate-api-source-scan.md) | Search APIs are experimental or unverified; major legitimate APIs are partner/posting/analytics paths. |
+| RQ-018 | DEC-002 | Candidate-entered references, synthetic fixtures, and attributed aggregate data are the proposed first-scope paths pending governance review; source acquisition needs more research or authorised coordination. |
+| RQ-019 | [Industry](../02-structured-studies/stakeholder-profiles/job-seekers-by-industry.md) and [life-stage](../02-structured-studies/stakeholder-profiles/job-seekers-by-life-stage-and-constraint.md) profiles | Six industry and eight life-stage/constraint public-evidence profiles are complete as hypotheses. |
+| RQ-020 | [Hiring and support stakeholders](../02-structured-studies/stakeholder-profiles/hiring-and-career-support-stakeholders.md) | Public recruiter workflows vary; agency/in-house/high-volume/private decision weights remain incomplete. |
+| RQ-021 | Hiring/support profiles and employer application evidence | Public criteria, skills and processes are visible across several sectors; internal employer practice is not. |
+| RQ-022 | Hiring/support profiles | WSG/SkillsFuture-style coaching/advice workflows are documented; private coaching judgement and effectiveness remain unknown. |
+| RQ-023 | Hiring/support profiles | Training, career-office, mentoring and community roles are mapped; placement and credential-outcome claims remain weak. |
+| RQ-024 | [Platform, AI and governance stakeholders](../02-structured-studies/stakeholder-profiles/platform-ai-and-governance-stakeholders.md) | Source, ATS and AI actors shape data/technical boundaries; provider claims do not prove employer practice or user value. |
+| RQ-025 | Platform/governance profiles and safety studies | Privacy, legal, accessibility, security, quality and operations requirements are explicit design and release gates. |

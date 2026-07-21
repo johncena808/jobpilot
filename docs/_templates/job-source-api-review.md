@@ -51,6 +51,8 @@ Record only permitted, non-sensitive test calls or public observations.
 
 ## Initial Classification
 
-Choose one: `best_candidate`, `research_only`, `partner_path`, `experimental`, or `unavailable`.
+Choose one: `approved_launch`, `research_only`, `partner_gated`, `market_analysis_only`, `scraper_prohibited`, `experimental`, `unavailable`, or `retired`.
+
+State the exact intended use. A source can have different classifications for manual research, aggregate market analysis, live discovery, posting, application routing, or partner integration.
 
 ## Limitations and Follow-Up

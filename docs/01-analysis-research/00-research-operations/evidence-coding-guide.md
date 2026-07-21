@@ -1,7 +1,7 @@
 ---
 id: OPS-CODE-001
-status: draft
-owner: unassigned
+status: active
+owner: research-lead
 last-reviewed: 2026-07-21
 authority: research-operations
 links:

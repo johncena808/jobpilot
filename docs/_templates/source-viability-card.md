@@ -1,5 +1,5 @@
 ---
-id: SRC-001
+id: SRC-XXX
 status: draft
 owner: unassigned
 last-reviewed: YYYY-MM-DD
@@ -48,6 +48,6 @@ State whether the source is being considered for market context, listing discove
 
 ## Classification
 
-Choose one: `approved`, `experimental`, `unavailable`, or `retired`.
+Choose one canonical use-specific classification: `approved_launch`, `research_only`, `market_analysis_only`, `experimental`, `partner_gated`, `unavailable`, `scraper_prohibited`, or `retired`.
 
 ## Limitations and Follow-Up

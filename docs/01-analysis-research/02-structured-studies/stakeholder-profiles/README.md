@@ -62,3 +62,12 @@ These profiles may not be primary users, but they shape whether JobPilot can ope
 - Do not store personal profiles, resumes, contact details, or direct personal anecdotes in Git.
 - Link user/market profile findings into `DEC-001` before using them for scope.
 - Link source-owner, ATS, AI, and governance profile findings into `DEC-002`, `DEC-004`, or `DEC-005` where they affect source, data, or AI boundaries.
+
+## Completed Desk-Research Profiles
+
+- [Job seekers by industry cluster](./job-seekers-by-industry.md)
+- [Job seekers by life stage and constraint](./job-seekers-by-life-stage-and-constraint.md)
+- [Hiring and career-support stakeholders](./hiring-and-career-support-stakeholders.md)
+- [Platform, AI, data, and governance stakeholders](./platform-ai-and-governance-stakeholders.md)
+
+These are evidence lenses rather than fictional personas. `Hypothesis` sections are inputs to later evaluation and do not approve features.

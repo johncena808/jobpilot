@@ -1,5 +1,5 @@
 ---
-id: DEC-001
+id: DEC-XXX
 status: draft
 owner: unassigned
 last-reviewed: YYYY-MM-DD

@@ -2,7 +2,7 @@
 
 Use this study to identify legitimate Singapore job-posting sources before implementation. The review must distinguish official APIs, partner APIs, public feeds, aggregator APIs, labour-market analytics APIs, and third-party scraper APIs.
 
-Start with [candidate-api-source-scan.md](./candidate-api-source-scan.md), then create one `SRC-` source viability card for any source that might move beyond research.
+The completed desk scan is [candidate-api-source-scan.md](./candidate-api-source-scan.md). Source-level verdicts are in [source viability cards](../source-viability-cards/README.md).
 
 ## Required Checks
 
@@ -17,12 +17,8 @@ Start with [candidate-api-source-scan.md](./candidate-api-source-scan.md), then 
 | Provenance and identifiers | Users need source URL, retrieval time, posting ID, and availability state. |
 | Rate limits and degradation | The app needs safe failure behaviour when the source is unavailable. |
 
-## Fit Classification
+## Launch Classification
 
-Use these classifications:
+Use the governance classification values consistently: `approved_launch`, `research_only`, `partner_gated`, `market_analysis_only`, `scraper_prohibited`, `experimental`, `unavailable`, or `retired`.
 
-- `best_candidate` - legitimate, Singapore-relevant, job-search capable, attributable, and feasible for first scope.
-- `research_only` - useful for market context or hypotheses, not live job discovery.
-- `partner_path` - legitimate but requires partnership, approval, or business onboarding.
-- `experimental` - technically testable but not yet policy-approved.
-- `unavailable` - not usable under current terms, access, cost, or technical constraints.
+Classification is use-specific. For example, Indeed Hiring Lab is `market_analysis_only`, while Indeed's public website is `scraper_prohibited` for automated listing ingestion.

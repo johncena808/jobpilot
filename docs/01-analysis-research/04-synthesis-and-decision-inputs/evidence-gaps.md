@@ -1,7 +1,7 @@
 ---
 id: SYN-GAPS-001
-status: draft
-owner: unassigned
+status: active
+owner: research-lead
 last-reviewed: 2026-07-21
 authority: synthesis
 links:
@@ -37,3 +37,23 @@ Use this as the living gap register during research. Start with the known gaps, 
 | GAP-020 | Source/API classifications need sharper launch labels. | Source viability | High | A source could be treated as approved when it is only research-only, partner-gated, or scraper-prohibited. | Use explicit source classifications before `DEC-002` approval. |
 | GAP-021 | Safe MVP success measures are not yet defined. | MVP evaluation | Medium | The team may reach for outcome claims such as interview rate before validation supports them. | Use task completion, evidence quality, source freshness, review burden, comparison effort, error rate, and human-confirmed actions. |
 | GAP-022 | AI provider policies and model behaviour may create data-use, cross-border processing, logging, prompt-injection, and verification risks. | AI/data safety | High | Resume and job data could be mishandled, or model output could be trusted without sufficient evidence. | Review AI provider policies, use synthetic tests first, evaluate prompt injection from job text, and require model-output verification. |
+| GAP-023 | No automated third-party live-listing source is `approved_launch`. | Source viability | Critical | Automated discovery cannot enter launch scope. | Run only approved evaluations/partner outreach; keep source-independent core and synthetic fixtures. |
+| GAP-024 | Existing adapter benchmarks do not prove semantic correctness or reproducibility. | Technical quality | High | A `passed` adapter can return unrelated/repeated details or fail outside the original environment. | Add versioned provenance contracts, fixture corpus, search-to-detail identity assertions, and network-free CI before support claims. |
+| GAP-025 | Job-scam risk and possible employment-agency licensing boundaries affect the business model. | Trust/legal | High | Application processing, placement, or recruiter communication may expose users and create regulatory obligations. | Preserve official verification paths and obtain Singapore legal review before those features. |
+| GAP-026 | Citizen-only industry detail is limited; many official sector statistics cover residents. | Market/segment | Medium | Segment selection may overstate Singaporean-citizen evidence. | Keep population labels and validate the chosen segment directly later. |
+| GAP-027 | Detailed frontline, SME, retail/F&B, logistics, manufacturing, built-environment, and some healthcare/social-service hiring workflows remain weak. | Cross-industry workflow | High | A shared product may inherit PMET/public-sector/technology bias. | Include contrasting synthetic cases now and targeted direct/desk validation before sector-specific design claims. |
+| GAP-028 | No defensible Singapore measure of manual application time, AI correction time, or net review burden was found. | Time/effort/AI | High | Time-saving claims and AI prioritisation remain unsupported. | Measure task and correction time during later concept/usability evaluation; make no savings promise. |
+| GAP-029 | AI job-search availability is documented, but Singapore effectiveness, trust, fairness, and outcome benefit are unproven. | AI/user value | High | AI may add privacy and review cost without demonstrated benefit. | Keep a non-AI baseline and require synthetic evaluation plus later direct user research. |
+| GAP-030 | Workplace Fairness Act commencement and other current policy/provider/source facts can change before launch. | Regulatory freshness | Medium | Research conclusions can drift between analysis and release. | Refresh official terms, law commencement, provider policies, and standards at design freeze and release review. |
+
+## Post-Research Disposition
+
+| Area | Research result | Gate consequence |
+|---|---|---|
+| Market and industries | Adequate for limited context across six clusters; citizen/resident limitations remain. | May inform ideation, not hiring predictions or a proven first industry. |
+| Stakeholder profiles | Adequate public-evidence profiles; no direct validation. | Use as scenario hypotheses only. |
+| Listing fields | Adequate purposive evidence of variance and missingness. | Use to design unknown/provenance handling; do not claim population frequency. |
+| Application, resume/ATS, interviews | Adequate for a flexible, truthful, human-controlled workflow hypothesis. | No universal funnel, ATS score, file rule, or recruiter rule. |
+| Time and AI | Material evidence gap remains. | No time-saving or outcome claims; non-AI baseline required. |
+| Sources and APIs | Critical launch gap remains. | No automated third-party discovery in the initial approved boundary. |
+| Privacy, safety, accessibility, technical readiness | Constraints and evaluation plan are adequate for design entry. | Implementation still requires named reviewers, contracts, tests, and release evidence. |

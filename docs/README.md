@@ -17,9 +17,9 @@ This is the single documentation workspace for taking JobPilot from evidence to 
 
 ## Current phase
 
-**Phase:** 01 — Analysis and research
-**Gate owner:** unassigned
-**Next decision:** agree the initial user segment, the problem to investigate, and the discovery research plan.
+**Phase:** 01 — Analysis and research; execution and synthesis complete
+**Gate owner:** product owner, with source/privacy/legal/technical reviewers required by decision
+**Next decision:** review `DEC-001` through `DEC-005` and approve, narrow, defer, or stop the source-independent comparison-and-planning concept before opening active scope work.
 
 ## Documentation rules
 
