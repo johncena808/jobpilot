@@ -6,7 +6,13 @@ Copy a template into the stage that owns the work. Templates are starting points
 |---|---|
 | `research-plan.md` | Plan research that will inform a decision. |
 | `evidence-note.md` | Record a dated observation or source with confidence and limitations. |
+| `source-viability-card.md` | Assess whether a public source is policy-compatible, attributable, fresh, and technically viable. |
+| `stakeholder-profile.md` | Build a public-evidence stakeholder profile for a job seeker group, recruiter, employer, or career coach. |
+| `job-source-api-review.md` | Review an API, feed, or partner source for legitimate Singapore job-posting access. |
+| `listing-taxonomy-row.md` | Record one sampled job listing's fields, quality labels, and provenance. |
+| `time-effort-claim.md` | Record a time, effort, or AI-assistance claim with method and limitations. |
 | `finding.md` | Turn several evidence notes into a user-relevant finding. |
+| `decision-input.md` | Prepare research-backed inputs for a scope or design decision. |
 | `idea-card.md` | Describe a possible intervention without committing to it. |
 | `scope-decision.md` | Record a Now/Next/Later/Never scope choice. |
 | `journey-spec.md` | Specify a user goal, states, recovery, accessibility, and measures. |
