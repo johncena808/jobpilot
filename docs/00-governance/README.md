@@ -8,4 +8,5 @@ Rules and decisions that apply throughout the lifecycle. This is not a substitut
 - [`evidence-policy.md`](./evidence-policy.md): evidence hierarchy and research-data rules.
 - [`product-guardrails.md`](./product-guardrails.md): human-control and user-safety constraints.
 - [`source-policy.md`](./source-policy.md): source approval and provenance policy.
+- [`ai-agent-governance.md`](./ai-agent-governance.md): authority limits, human-only approvals, and required controls for AI-assisted work.
 - [`idea-park.md`](./idea-park.md): safe, non-binding capture for untriaged ideas.

@@ -24,6 +24,7 @@ This is the single documentation workspace for taking JobPilot from evidence to 
 ## Documentation rules
 
 - Evidence is not a decision; a decision is not a specification; a specification is not proof of delivery.
+- AI-agent analysis or review is not human approval; agents follow [`AGENTS.md`](../AGENTS.md) and the [AI-agent governance policy](./00-governance/ai-agent-governance.md).
 - Start a new active artefact from [`_templates`](./_templates/README.md) and give it an ID when its category requires one.
 - Link to upstream evidence and downstream work. Do not copy the same facts into multiple documents.
 - Never commit resumes, application records, interview recordings, portal credentials, API keys, raw personal data, or production logs.

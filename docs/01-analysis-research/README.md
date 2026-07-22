@@ -13,3 +13,4 @@ Learn the user problem and constraints before choosing a solution. This phase is
 - [`02-structured-studies/`](./02-structured-studies/README.md)
 - [`03-findings/`](./03-findings/README.md)
 - [`04-synthesis-and-decision-inputs/`](./04-synthesis-and-decision-inputs/README.md)
+- [`05-analysis-to-scope/`](./05-analysis-to-scope/README.md): ordered analysis tasks and workpapers that prepare, but do not approve, scope.

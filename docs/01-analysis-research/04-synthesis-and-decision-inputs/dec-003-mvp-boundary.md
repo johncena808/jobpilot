@@ -2,7 +2,7 @@
 id: DEC-003
 status: ready-for-governance-review
 owner: product-owner
-last-reviewed: 2026-07-21
+last-reviewed: 2026-07-22
 authority: decision-input
 links:
   - ../research-plan.md
@@ -47,8 +47,8 @@ What narrow, human-controlled outcome is supported by the evidence, and what mus
 
 | Now | Next | Later | Never or explicitly excluded |
 |---|---|---|---|
-| Candidate-entered role reference, employer/source label, source URL retained as non-clickable reference text unless `DEC-002` records source-specific linking permission, minimal decision fields, notes, and user-controlled saved state. | Authorised source integration and clickable navigation only after `DEC-002`; flexible application plan with channel, deadline, artefact, assessment, interview, and acknowledgement states. | User-confirmed experience evidence, resume import, versioned/diffed tailoring, interview preparation, and optional AI only after `DEC-004`/`DEC-005` and evaluation. | Scraping prohibited sources; autonomous apply/messages; portal credential capture in first scope; hidden resume change; inferred `Applied`; universal ATS score; hiring/interview/offer odds; protected-characteristic scoring; fabricated qualifications. |
-| Side-by-side comparison of source facts and explicit `unknown` values, with retrieval/user-confirmation metadata where available. | Accessibility-tested comparison and tracker flows; source/provider degraded modes; anti-scam verification guidance. | Partner APIs, employer/ATS integrations, and consented research only after contract, licensing, and source approval. | Silent stale data, silent source substitution, or model-filled missing facts. |
+| User manual copy and paste of job text, source label, source URL as reference text, and minimal decision fields. Parsed fields are candidate-visible suggestions with evidence spans, provenance, unknown reasons, and user correction before reuse. | Authorised source integration and clickable navigation only after `DEC-002`; flexible application plan with channel, deadline, artefact, assessment, interview, and acknowledgement states. | User-confirmed experience evidence, resume import, versioned/diffed tailoring, interview preparation, candidate profiles, and optional AI only after `DEC-004`/`DEC-005` and evaluation. | Scraping prohibited sources; autonomous apply/messages; portal credential capture in first scope; hidden resume change; inferred `Applied`; universal ATS score; hiring/interview/offer odds; protected-characteristic scoring; fabricated qualifications. |
+| Side-by-side comparison of candidate-entered or source-permitted facts and explicit `unknown` values, with retrieval/user-confirmation metadata where available. | Accessibility-tested comparison and tracker flows; source/provider degraded modes; anti-scam verification guidance. | Partner APIs, employer/ATS integrations, and consented research only after contract, licensing, and source approval. | Silent stale data, silent source substitution, or model-filled missing facts. |
 | A non-AI, resume-free workflow that works with synthetic fixtures for build/test and at least two contrasting industry contexts. | Measured task completion, comparison effort, error/correction rate, citation completeness, freshness accuracy, accessibility defects, and safe degradation. | Outcome research such as interview or offer impact only under a separate longitudinal and ethical design. | Employment outcome guarantees, course/certification hiring promises, or claims that JobPilot verifies a recruiter/listing as safe. |
 
 ## Safe Early Success Measures

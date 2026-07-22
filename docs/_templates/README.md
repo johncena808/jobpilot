@@ -13,6 +13,7 @@ Copy a template into the stage that owns the work. Templates are starting points
 | `time-effort-claim.md` | Record a time, effort, or AI-assistance claim with method and limitations. |
 | `finding.md` | Turn several evidence notes into a user-relevant finding. |
 | `decision-input.md` | Prepare research-backed inputs for a scope or design decision. |
+| `analysis-to-scope-task.md` | Define an ordered, traceable analysis task with explicit human approval and AI-agent limits. |
 | `idea-card.md` | Describe a possible intervention without committing to it. |
 | `scope-decision.md` | Record a Now/Next/Later/Never scope choice. |
 | `journey-spec.md` | Specify a user goal, states, recovery, accessibility, and measures. |

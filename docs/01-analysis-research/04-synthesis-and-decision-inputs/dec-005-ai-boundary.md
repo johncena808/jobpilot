@@ -2,7 +2,7 @@
 id: DEC-005
 status: ready-for-governance-review
 owner: product-owner
-last-reviewed: 2026-07-21
+last-reviewed: 2026-07-22
 authority: decision-input
 links:
   - ../research-plan.md
@@ -18,6 +18,14 @@ links:
 
 Which AI propositions are safe hypotheses, and which claims are unsupported or unacceptable?
 
+## Decision Status
+
+**Decision status: ready for governance review; not approved.**
+
+The first design baseline must remain usable without AI. AI concepts may be explored as separately gated hypotheses only when they preserve source grounding, user review, non-AI fallback, privacy controls, provider review, and evaluation evidence.
+
+No AI capability, provider, prompt helper, candidate-profile processing, or role-fit matching flow is approved for candidate-facing use by this record.
+
 ## Evidence Inputs
 
 | Input | Status | Notes |
@@ -27,15 +35,17 @@ Which AI propositions are safe hypotheses, and which claims are unsupported or u
 | Factual-support risks | Complete for analysis | Fabricated experience, omitted requirements, prompt injection, stale source facts, bias, and automation bias require tests and controls. |
 | Human-control constraints | Existing and supported | Current Singapore agentic-AI guidance supports bounded power, meaningful checkpoints, transparency, and human accountability. |
 
-## AI Boundary Draft
+## AI Boundary Table
 
-| Candidate AI capability | Evidence strength | Required human control | Risks | Decision |
+| Candidate AI capability | Evidence strength | Required human control | Risks | Recommended disposition |
 |---|---|---|---|---|
-| Non-AI search, filtering, source comparison, and saved-job organisation | Supported by public workflow evidence; AI not required. | User controls preferences, saved state, and source opening. | Stale or incomplete source data. | `proceed` as the required first-slice baseline. |
-| Summarise a source-permitted public job description with citations | Documented AI-assistance category; effectiveness unproven. | User sees source text, citations, unknowns, and can ignore/correct output. | Source permission, omission, fabricated interpretation, prompt injection. | `experimental` with synthetic or source-permitted public data under `DEC-002` only. |
-| Compare job requirements with user-confirmed structured experience | Plausible hypothesis, not Singapore outcome evidence. | Field-level evidence, no hidden score, user correction, no protected traits. | False mismatch, proxy bias, fabricated qualifications, automation bias. | `defer` until DEC-004 approval and evaluation thresholds exist. |
-| Draft resume bullets, cover letters, interview questions, or preparation notes | Publicly documented practice, benefit and review burden unproven. | Draft label, source-to-claim traceability, diff, user edit and approval. | Invention, generic language, privacy, misleading confidence. | `defer` from first slice; synthetic evaluation only. |
-| Predict ATS pass, interview odds, offer odds, or hiring likelihood | Unsupported for JobPilot and highly sensitive to hidden employer processes. | No sufficient control makes an unsupported probability reliable. | Misleading action, unfairness, false precision. | `prohibited` unless a later, separately governed evidence base exists. |
+| Non-AI search, filtering, source comparison, and saved-job organisation | Supported by public workflow evidence; AI not required. | User controls preferences, saved state, and source opening. | Stale or incomplete source data. | `proceed` as the required baseline. |
+| Derive and summarize job details from user-pasted text | Use-case relevance is plausible; net benefit and error burden are unproven. | User sees source text, field evidence, unknowns, and can edit/correct output. | Source permission, omission, prompt injection, over-trust. | `gated experiment`; not a `Now` dependency. |
+| AI-driven suitability matching against candidate experience/skills | Use-case relevance is plausible; direct JobPilot benefit is unproven. | Field-level breakdown, inspectable gaps/matches, user review and correction. | False mismatch, proxy bias, hallucination, privacy. | `gated experiment`; requires `DEC-004` and provider/security/quality review. |
+| Optional Smart AI Prompt Assistant for external tools | Plausible convenience; no product benefit evidence. | User deliberately copies and chooses external processing. | Personal-data disclosure, provider terms, prompt injection, over-trust. | `gated later`; require disclosure and data minimisation. |
+| Draft resume bullets, cover letters, interview questions, or preparation notes | Publicly documented practice. | Draft label, source-to-claim traceability, diff, user edit and approval. | Invention, generic language, privacy. | `defer`; resume and provider gates remain unresolved. |
+| Predict ATS pass, interview odds, offer odds, or hiring likelihood | Unsupported for JobPilot. | No sufficient control makes an unsupported probability reliable. | Misleading action, unfairness. | `prohibited`. |
+| Automatically submit applications or message recruiters without user consent | Conflicts with product guardrails. | Deliberate user action is mandatory. | External harm, wrong role state. | `prohibited`. |
 | Automatically submit applications, message recruiters, change a resume, or mark `Applied` | Conflicts with product guardrails and current governance direction. | Deliberate user action is mandatory. | External harm, privacy, wrong role, false application state. | `prohibited` in the proposed product boundary. |
 | General-purpose model access to portal sessions, credentials, or unrestricted browser tools | No user-value evidence in analysis. | Not applicable for first scope. | Data exfiltration, prompt injection, unauthorised action. | `prohibited` for first scope. |
 

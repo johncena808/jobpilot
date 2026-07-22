@@ -2,7 +2,7 @@
 id: DEC-002
 status: ready-for-governance-review
 owner: product-owner
-last-reviewed: 2026-07-21
+last-reviewed: 2026-07-22
 authority: decision-input
 links:
   - ../research-plan.md
@@ -20,18 +20,17 @@ links:
 
 Which Singapore sources are public, policy-compatible, attributable, fresh enough, legitimate, and technically viable for each intended use?
 
-## Recommended Decision
+## Recommended Disposition
 
-**Proposed decision: narrow. Approve no automated third-party live-listing source for launch yet.**
+**Decision status: ready for governance review; not approved.**
 
-For an initial human-controlled scope, allow only:
+For the initial design baseline, the research supports a source-independent model:
 
-1. candidate-entered job reference data and personal notes;
-2. storage of a candidate-entered source reference, with clickable outbound navigation only after a source-specific `linking_permitted` determination;
-3. openly licensed aggregate market data for clearly labelled context;
-4. synthetic fixtures for design, tests, and evaluation.
+1. **Manual entry and paste-first role records**: guide users to paste or enter job text, source labels, source URLs, and decision fields, while clearly showing user-confirmed, unverified, source-permitted, stale, and unknown states.
+2. **Synthetic fixtures for design and tests**: use labelled synthetic records for layouts, contracts, demos, and regression tests.
+3. **Source and automation work remains gated**: live ingestion, scraping, automated linking, and source-specific navigation require a separate recorded decision with named source, privacy/legal, security, quality, and product approval.
 
-Do not use any repository portal adapter to power production discovery until its source path is reclassified `approved_launch` for the exact use.
+No automated scraping attempt, source substitution, or outbound-link behaviour is approved by this record. Any human-approved exception must name the source path, intended use, accepted risk, expiry or review trigger, and affected artefacts in the decision register.
 
 ## Evidence Inputs
 
@@ -51,8 +50,8 @@ Every classification in this table is a research recommendation pending the appr
 
 | Source/path | Intended use | Proposed classification | Reason | Launch implication |
 |---|---|---|---|---|
-| Candidate-entered source reference, reference fields, and personal notes | Personal job tracking | Proposed `approved_launch` | User-directed input; no automated source-content ingestion | Retain only minimum user-entered data; show that freshness is user-confirmed; store the URL as reference text and render it as a link only when `linking_permitted` is recorded for that source. |
-| Synthetic listings/fixtures | Design, tests, demos, evaluation | Proposed `approved_launch` | No portal rights or personal-data dependency | Clearly label synthetic; never mix with live search. |
+| Candidate-entered source reference, reference fields, and personal notes | Personal job tracking | Proposed first-slice path | User-directed input; no automated source-content ingestion | Retain only minimum user-entered data; show that freshness is user-confirmed; store the URL as reference text and render it as a link only when `linking_permitted` is recorded for that source. |
+| Synthetic listings/fixtures | Design, tests, demos, evaluation | Proposed evaluation path | No portal rights or personal-data dependency | Clearly label synthetic; never mix with live search. |
 | data.gov.sg MOM vacancy datasets | Market context | `market_analysis_only` | Official open data with citation/licence and documented API limits | May support attributed aggregate context, not individual recommendations. |
 | MyCareersFuture website | Manual research/direct navigation | `research_only` | Public browsing; no authorised product search/feed found | No ingestion, caching, reproduction, or automated linking until permission. |
 | MyCareersFuture live ingestion | Job discovery | `unavailable` | Terms/authorised API unresolved | Block production adapter. |
@@ -64,7 +63,7 @@ Every classification in this table is a research recommendation pending the appr
 | Indeed Job Sync | Job posting lifecycle | `partner_gated` | Partner ATS purpose only | Not a discovery source. |
 | Indeed Hiring Lab | Labour-market analysis | `market_analysis_only` | Aggregate indices, not individual jobs; Singapore coverage unconfirmed | Use only after coverage and attribution verification. |
 | LinkedIn website automation | Job discovery | `scraper_prohibited` | Explicit anti-scraping/automation rules | Disable existing adapter from product routing. |
-| LinkedIn Talent APIs | Posting/apply/status workflows | `partner_gated` | Approved partner/API agreement required | Not open search. |
+| LinkedIn Talent APIs | Posting/apply/status workflows | `partner_gated` | Partner/API agreement required | Not open search. |
 | Adzuna Ads API | Candidate-side job search | `experimental` | Documented search API and quota, but 14-day organisational validation and licence/SG-quality gaps | Low-volume permitted evaluation only; no launch retention. |
 | Jooble REST API | Candidate-side job search | `experimental` | Search API and fields exist; cost, limits, rights, retention, provenance, and SG quality unclear | Written clarification before any probe; no launch use. |
 | Google Indexing API | Publishing owned job pages | `research_only` | Free notification API, not retrieval | Irrelevant to first-scope discovery. |
@@ -132,4 +131,4 @@ Do not approve a source when:
 
 ## Decision State
 
-`NARROW / RESEARCH-MORE` for automated live discovery. Candidate-entered tracking and synthetic-data work are proposed first-slice paths, but may proceed only after the named governance approvers accept this decision and any source-specific linking condition; portal ingestion may not.
+`NARROW / RESEARCH-MORE` for automated live discovery. Candidate-entered tracking and synthetic-data work are proposed first-slice paths for design analysis, but product implementation, clickable linking, automated source use, and portal ingestion require named governance approval and decision-register alignment.
