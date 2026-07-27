@@ -7,9 +7,9 @@ authority: plan
 human-approval-required: true
 links:
   - ./ATS-006-concept-generation-and-comparison.md
-  - ../../04-synthesis-and-decision-inputs/dec-003-mvp-boundary.md
+  - ../../04-synthesis/decision-inputs/dec-003-mvp-boundary.md
   - ../workpapers/scope-traceability-matrix.md
-  - ../../../02-ideation-scope/mvp-scope.md
+  - ../../../02-ideation-scope/04-scope-draft/mvp-scope.md
 ---
 
 # ATS-007 - MVP Boundary Recommendation
@@ -43,7 +43,7 @@ Product owner with research, career/domain, source, privacy/legal, technical/arc
 ## Deliverables
 
 - [`scope-traceability-matrix.md`](../workpapers/scope-traceability-matrix.md)
-- Draft update to [`mvp-scope.md`](../../../02-ideation-scope/mvp-scope.md)
+- Draft update to [`mvp-scope.md`](../../../02-ideation-scope/04-scope-draft/mvp-scope.md)
 
 ## Dependencies
 

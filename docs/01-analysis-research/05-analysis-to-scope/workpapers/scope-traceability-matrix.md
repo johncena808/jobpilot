@@ -8,9 +8,9 @@ human-approval-required: true
 links:
   - ../tasks/ATS-007-mvp-boundary-recommendation.md
   - ./concept-scorecard.md
-  - ../../04-synthesis-and-decision-inputs/dec-003-mvp-boundary.md
-  - ../../../02-ideation-scope/mvp-scope.md
-  - ../../../02-ideation-scope/success-measures.md
+  - ../../04-synthesis/decision-inputs/dec-003-mvp-boundary.md
+  - ../../../02-ideation-scope/04-scope-draft/mvp-scope.md
+  - ../../../02-ideation-scope/04-scope-draft/success-measures.md
 ---
 
 # Scope Traceability Matrix

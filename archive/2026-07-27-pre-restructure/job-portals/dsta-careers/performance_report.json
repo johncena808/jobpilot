@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-07-19T15:27:33.426053+00:00",
+  "portal": "dsta-careers",
+  "headless": true,
+  "sequential": true,
+  "timeout_seconds_per_action": 60,
+  "bundles_tested": [
+    {
+      "id": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer"
+    },
+    {
+      "id": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist"
+    },
+    {
+      "id": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "software-engineering",
+      "industry": "Technology",
+      "query": "software engineer",
+      "elapsed_seconds": 0.858,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 32,
+      "stderr": "",
+      "warnings": []
+    },
+    {
+      "bundle": "data-and-ai",
+      "industry": "Data and Artificial Intelligence",
+      "query": "data scientist",
+      "elapsed_seconds": 0.427,
+      "exit_code": 0,
+      "status": "passed",
+      "result_count": 2,
+      "stderr": "",
+      "warnings": []
+    },
+    {
+      "bundle": "finance-and-risk",
+      "industry": "Finance and Risk",
+      "query": "financial analyst",
+      "elapsed_seconds": 0.759,
+      "exit_code": 0,
+      "status": "no_results",
+      "result_count": 0,
+      "stderr": "",
+      "warnings": []
+    }
+  ],
+  "details": [
+    {
+      "bundle": "software-engineering",
+      "job_url": "https://careersearch.dsta.gov.sg/public/r/job/884423?siteId=NaN&micrositeId=experienced-professionals",
+      "elapsed_seconds": 0.453,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Principal Engineer/Senior Principal Engineer, Cloud and Platform Engineering",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "data-and-ai",
+      "job_url": "https://careersearch.dsta.gov.sg/public/r/job/892400?siteId=NaN&micrositeId=experienced-professionals",
+      "elapsed_seconds": 0.433,
+      "exit_code": 0,
+      "status": "passed",
+      "title": "Manager / Senior Manager (HR Systems Data Governance), Human Resources",
+      "stderr": "",
+      "detail_fields": [
+        "application_method",
+        "application_url",
+        "benefits",
+        "canonical_url",
+        "company",
+        "company_description",
+        "date_posted",
+        "description",
+        "employment_type",
+        "job_url",
+        "location",
+        "metadata",
+        "portal",
+        "preferred_qualifications",
+        "raw_sections",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "source_id",
+        "title",
+        "warnings",
+        "work_arrangement"
+      ]
+    },
+    {
+      "bundle": "finance-and-risk",
+      "status": "not_run",
+      "elapsed_seconds": 0.0,
+      "error": "No result with a usable job URL"
+    }
+  ],
+  "summary": {
+    "total_seconds": 2.931,
+    "search_attempts": 3,
+    "search_passed": 2,
+    "search_no_results": 1,
+    "search_failed": 0,
+    "search_total_seconds": 2.044,
+    "search_average_seconds": 0.681,
+    "detail_attempts": 2,
+    "detail_passed": 2,
+    "detail_failed": 0,
+    "detail_not_run": 1,
+    "detail_total_seconds": 0.886,
+    "detail_average_seconds": 0.443,
+    "unique_search_results_with_urls": 33
+  }
+}

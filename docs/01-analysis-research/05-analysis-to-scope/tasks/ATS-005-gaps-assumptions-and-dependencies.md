@@ -7,7 +7,7 @@ authority: plan
 human-approval-required: true
 links:
   - ./ATS-002-evidence-to-insight-analysis.md
-  - ../../04-synthesis-and-decision-inputs/evidence-gaps.md
+  - ../../04-synthesis/gaps/evidence-gaps.md
   - ../workpapers/assumption-and-gap-register.md
 ---
 

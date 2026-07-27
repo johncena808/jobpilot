@@ -8,8 +8,8 @@ human-approval-required: true
 links:
   - ../tasks/ATS-009-governance-and-scope-handoff.md
   - ../workpapers/scope-traceability-matrix.md
-  - ../../../02-ideation-scope/mvp-scope.md
-  - ../../../02-ideation-scope/success-measures.md
+  - ../../../02-ideation-scope/04-scope-draft/mvp-scope.md
+  - ../../../02-ideation-scope/04-scope-draft/success-measures.md
   - ../../../00-governance/decision-register.md
 ---
 

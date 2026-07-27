@@ -7,7 +7,7 @@ authority: plan
 human-approval-required: true
 links:
   - ./ATS-001-research-readiness-review.md
-  - ../../04-synthesis-and-decision-inputs/singapore-jobpilot-research-report.md
+  - ../../04-synthesis/reports/singapore-jobpilot-research-report.md
   - ../workpapers/evidence-to-insight-ledger.md
 ---
 

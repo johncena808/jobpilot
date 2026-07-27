@@ -6,8 +6,8 @@ last-reviewed: 2026-07-21
 authority: evidence
 links:
   - ../../01-public-evidence/privacy-policy-accessibility-and-standards/EVID-20260721-job-scam-and-ea-boundary.md
-  - ../../04-synthesis-and-decision-inputs/dec-002-source-policy.md
-  - ../../04-synthesis-and-decision-inputs/dec-003-mvp-boundary.md
+  - ../../04-synthesis/decision-inputs/dec-002-source-policy.md
+  - ../../04-synthesis/decision-inputs/dec-003-mvp-boundary.md
 ---
 
 # Finding: Source Legitimacy and Anti-Scam Support Are User-Safety Needs

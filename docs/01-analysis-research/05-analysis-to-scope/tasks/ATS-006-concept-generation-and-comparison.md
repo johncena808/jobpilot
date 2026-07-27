@@ -11,7 +11,7 @@ links:
   - ./ATS-005-gaps-assumptions-and-dependencies.md
   - ../workpapers/concept-scorecard.md
   - ../workpapers/rejected-options-register.md
-  - ../../../02-ideation-scope/ideas/README.md
+  - ../../../02-ideation-scope/02-ideas/README.md
 ---
 
 # ATS-006 - Concept Generation and Comparison
@@ -44,7 +44,7 @@ Product, career/domain, frontend, backend, architecture, data, AI, source, priva
 
 ## Deliverables
 
-- Idea cards under [`02-ideation-scope/ideas`](../../../02-ideation-scope/ideas/README.md)
+- Idea cards under [`02-ideation-scope/02-ideas`](../../../02-ideation-scope/02-ideas/README.md)
 - [`concept-scorecard.md`](../workpapers/concept-scorecard.md)
 - [`rejected-options-register.md`](../workpapers/rejected-options-register.md)
 

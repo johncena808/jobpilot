@@ -7,7 +7,7 @@ authority: finding
 links:
   - ../../01-public-evidence/job-portals-and-listings/portal-access-and-terms-review.md
   - ../../02-structured-studies/source-viability-cards/README.md
-  - ../../04-synthesis-and-decision-inputs/dec-002-source-policy.md
+  - ../../04-synthesis/decision-inputs/dec-002-source-policy.md
 ---
 
 # Public Visibility Does Not Create a Launch Source

@@ -8,7 +8,7 @@ human-approval-required: true
 links:
   - ../tasks/ATS-003-problem-and-opportunity-framing.md
   - ./evidence-to-insight-ledger.md
-  - ../../../02-ideation-scope/opportunity-map.md
+  - ../../../02-ideation-scope/01-opportunities/opportunity-map.md
 ---
 
 # Problem and Opportunity Map

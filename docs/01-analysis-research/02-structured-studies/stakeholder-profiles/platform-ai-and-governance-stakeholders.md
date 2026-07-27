@@ -7,9 +7,9 @@ authority: evidence
 links:
   - ../job-source-api-and-feed-review/README.md
   - ../data-provenance-quality-and-safety/README.md
-  - ../../04-synthesis-and-decision-inputs/dec-002-source-policy.md
-  - ../../04-synthesis-and-decision-inputs/dec-004-data-consent-retention.md
-  - ../../04-synthesis-and-decision-inputs/dec-005-ai-boundary.md
+  - ../../04-synthesis/decision-inputs/dec-002-source-policy.md
+  - ../../04-synthesis/decision-inputs/dec-004-data-consent-retention.md
+  - ../../04-synthesis/decision-inputs/dec-005-ai-boundary.md
 ---
 
 # Platform, AI, Data, and Governance Stakeholders

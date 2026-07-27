@@ -8,7 +8,7 @@ links:
   - ../../research-plan.md
   - ../../02-structured-studies/stakeholder-profiles/README.md
   - ../../03-findings/market-and-industry/README.md
-  - ../../04-synthesis-and-decision-inputs/singapore-industry-comparison.md
+  - ../../04-synthesis/reports/singapore-industry-comparison.md
 ---
 
 # Singapore Market Evidence Map

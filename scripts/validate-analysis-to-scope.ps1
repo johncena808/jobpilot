@@ -130,8 +130,8 @@ if (Test-Path -LiteralPath $transitionRoot) {
     }
 }
 
-$mvpPath = Join-Path $repoRoot 'docs/02-ideation-scope/mvp-scope.md'
-$decisionPath = Join-Path $repoRoot 'docs/01-analysis-research/04-synthesis-and-decision-inputs/dec-003-mvp-boundary.md'
+$mvpPath = Join-Path $repoRoot 'docs/02-ideation-scope/04-scope-draft/mvp-scope.md'
+$decisionPath = Join-Path $repoRoot 'docs/01-analysis-research/04-synthesis/decision-inputs/dec-003-mvp-boundary.md'
 if ((Test-Path -LiteralPath $mvpPath) -and (Test-Path -LiteralPath $decisionPath)) {
     $mvpContent = Get-Content -LiteralPath $mvpPath -Raw
     $decisionContent = Get-Content -LiteralPath $decisionPath -Raw

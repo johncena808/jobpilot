@@ -6,7 +6,7 @@ last-reviewed: 2026-07-21
 authority: research-operations
 links:
   - ../research-plan.md
-  - ../04-synthesis-and-decision-inputs/evidence-gaps.md
+  - ../04-synthesis/gaps/evidence-gaps.md
 ---
 
 # Initial Research Gaps

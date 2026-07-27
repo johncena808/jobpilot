@@ -7,7 +7,7 @@ authority: synthesis
 human-approval-required: true
 links:
   - ../tasks/ATS-005-gaps-assumptions-and-dependencies.md
-  - ../../04-synthesis-and-decision-inputs/evidence-gaps.md
+  - ../../04-synthesis/gaps/evidence-gaps.md
 ---
 
 # Assumption and Gap Register

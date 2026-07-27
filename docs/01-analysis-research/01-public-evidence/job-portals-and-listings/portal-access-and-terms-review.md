@@ -8,7 +8,7 @@ links:
   - ../../research-plan.md
   - ../../02-structured-studies/job-source-api-and-feed-review/candidate-api-source-scan.md
   - ../../02-structured-studies/source-viability-cards/README.md
-  - ../../04-synthesis-and-decision-inputs/dec-002-source-policy.md
+  - ../../04-synthesis/decision-inputs/dec-002-source-policy.md
 ---
 
 # Singapore Portal Access and Terms Review

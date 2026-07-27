@@ -1,0 +1,31 @@
+schema: jobpilot/source-adapter-manifest/v1
+source:
+  id: PORTAL-YC-JOBS
+  name: yc-jobs
+adapter:
+  status: research-only
+  routing: evidence-only
+  source-permission: pending-human-review
+  allowed-operations:
+    - local fixture inspection
+    - explicitly bounded research verification
+  prohibited-operations:
+    - autonomous application submission
+    - recruiter messaging
+    - background polling
+    - credential use without separately approved scope
+data:
+  personal-data: no production personal data in repository fixtures
+  fixture-type: repository fixture or verification note; see status.md
+verification:
+  last-verified: see ./status.md
+  command: see ./status.md
+  report: ./performance_report.json when present
+limitations:
+  - adapter capability is not source permission or product approval
+  - field completeness, freshness, identity, and semantic quality require review
+  - unsupported, stale, blocked, and unknown states must remain visible
+review-trigger:
+  - source terms or permission position changes
+  - adapter code, fixture, or report changes
+  - a proposal is made to route the source into a product workflow

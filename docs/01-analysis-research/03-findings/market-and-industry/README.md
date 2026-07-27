@@ -7,8 +7,8 @@ authority: finding
 links:
   - ../../01-public-evidence/market-and-industry/singapore-market-evidence-map.md
   - ../../02-structured-studies/stakeholder-profiles/README.md
-  - ../../04-synthesis-and-decision-inputs/singapore-industry-comparison.md
-  - ../../04-synthesis-and-decision-inputs/dec-001-segment-and-problem.md
+  - ../../04-synthesis/reports/singapore-industry-comparison.md
+  - ../../04-synthesis/decision-inputs/dec-001-segment-and-problem.md
 ---
 
 # Market and Industry Findings

@@ -8,7 +8,7 @@ links:
   - ../../research-plan.md
   - ../../00-research-operations/source-register.md
   - ../source-viability-cards/README.md
-  - ../../04-synthesis-and-decision-inputs/dec-002-source-policy.md
+  - ../../04-synthesis/decision-inputs/dec-002-source-policy.md
 ---
 
 # Candidate API and Feed Scan - Singapore Job Postings

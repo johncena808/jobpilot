@@ -7,7 +7,7 @@ authority: synthesis
 human-approval-required: true
 links:
   - ../tasks/ATS-002-evidence-to-insight-analysis.md
-  - ../../04-synthesis-and-decision-inputs/singapore-jobpilot-research-report.md
+  - ../../04-synthesis/reports/singapore-jobpilot-research-report.md
 ---
 
 # Evidence-to-Insight Ledger

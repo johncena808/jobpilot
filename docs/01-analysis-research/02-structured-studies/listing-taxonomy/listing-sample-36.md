@@ -7,7 +7,7 @@ authority: evidence
 links:
   - ../../research-plan.md
   - ../../01-public-evidence/job-portals-and-listings/portal-access-and-terms-review.md
-  - ../../04-synthesis-and-decision-inputs/portal-field-matrix.md
+  - ../../04-synthesis/matrices/portal-field-matrix.md
 ---
 
 # Public-Surface Listing Sample - 36 Singapore Listings

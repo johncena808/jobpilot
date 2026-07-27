@@ -8,7 +8,7 @@ human-approval-required: true
 links:
   - ./ATS-002-evidence-to-insight-analysis.md
   - ../workpapers/problem-opportunity-map.md
-  - ../../../02-ideation-scope/opportunity-map.md
+  - ../../../02-ideation-scope/01-opportunities/opportunity-map.md
 ---
 
 # ATS-003 - Problem and Opportunity Framing
@@ -41,7 +41,7 @@ Product owner, career/domain reviewer, research reviewer, and accessibility/fair
 ## Deliverables
 
 - [`problem-opportunity-map.md`](../workpapers/problem-opportunity-map.md)
-- Draft update to [`opportunity-map.md`](../../../02-ideation-scope/opportunity-map.md)
+- Draft update to [`opportunity-map.md`](../../../02-ideation-scope/01-opportunities/opportunity-map.md)
 
 ## Dependencies
 

@@ -6,7 +6,7 @@ last-reviewed: 2026-07-21
 authority: plan
 human-approval-required: true
 links:
-  - ../04-synthesis-and-decision-inputs/singapore-jobpilot-research-report.md
+  - ../04-synthesis/reports/singapore-jobpilot-research-report.md
   - ../../02-ideation-scope/README.md
   - ../../00-governance/ai-agent-governance.md
 ---

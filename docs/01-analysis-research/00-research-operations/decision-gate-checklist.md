@@ -6,11 +6,11 @@ last-reviewed: 2026-07-21
 authority: research-operations
 links:
   - ../research-plan.md
-  - ../04-synthesis-and-decision-inputs/dec-001-segment-and-problem.md
-  - ../04-synthesis-and-decision-inputs/dec-002-source-policy.md
-  - ../04-synthesis-and-decision-inputs/dec-003-mvp-boundary.md
-  - ../04-synthesis-and-decision-inputs/dec-004-data-consent-retention.md
-  - ../04-synthesis-and-decision-inputs/dec-005-ai-boundary.md
+  - ../04-synthesis/decision-inputs/dec-001-segment-and-problem.md
+  - ../04-synthesis/decision-inputs/dec-002-source-policy.md
+  - ../04-synthesis/decision-inputs/dec-003-mvp-boundary.md
+  - ../04-synthesis/decision-inputs/dec-004-data-consent-retention.md
+  - ../04-synthesis/decision-inputs/dec-005-ai-boundary.md
 ---
 
 # Decision Gate Checklist

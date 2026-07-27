@@ -4,3 +4,5 @@ Store system-overview decisions, ADRs, and design-level links to canonical execu
 
 - [`adr/`](./adr/README.md)
 - [`contracts/`](./contracts/README.md)
+- [`data-models/`](./data-models/README.md)
+- [`integration-boundaries/`](./integration-boundaries/README.md)

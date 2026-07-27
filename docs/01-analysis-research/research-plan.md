@@ -10,7 +10,7 @@ links:
   - ./00-research-operations/research-repository-structure.md
   - ./00-research-operations/decision-gate-checklist.md
   - ./00-research-operations/initial-research-gaps.md
-  - ./04-synthesis-and-decision-inputs/evidence-gaps.md
+  - ./04-synthesis/gaps/evidence-gaps.md
   - ./02-structured-studies/stakeholder-profiles/README.md
   - ./02-structured-studies/job-source-api-and-feed-review/README.md
   - ../00-governance/evidence-policy.md
@@ -23,7 +23,7 @@ links:
 
 ## Execution Result
 
-Executed on 21 July 2026 within the stated Singaporean-citizen, public-web/repository, and no-interaction boundary. The completed [research synthesis](./04-synthesis-and-decision-inputs/research-synthesis.md) recommends `NARROW AND PROCEED TO IDEATION` for a source-independent, resume-free, non-AI comparison and application-planning concept, with parallel `RESEARCH-MORE` gates for live sources, direct user validation, resume/AI, legal, privacy, accessibility, security, and technical readiness.
+Executed on 21 July 2026 within the stated Singaporean-citizen, public-web/repository, and no-interaction boundary. The completed [research synthesis](./04-synthesis/reports/research-synthesis.md) recommends `NARROW AND PROCEED TO IDEATION` for a source-independent, resume-free, non-AI comparison and application-planning concept, with parallel `RESEARCH-MORE` gates for live sources, direct user validation, resume/AI, legal, privacy, accessibility, security, and technical readiness.
 
 Decision inputs `DEC-001` through `DEC-005` are ready for role-based governance review; they are not formally approved. No automated third-party live-listing source is currently `approved_launch`.
 
@@ -82,7 +82,7 @@ The output should identify evidence-backed opportunities, explicit evidence gaps
 | `DEC-004` - data, consent, and retention | What personal data is genuinely needed, and what can be avoided first? | Data provenance notes, privacy constraints, safety guardrails, synthetic-data plan. |
 | `DEC-005` - AI boundary | Which AI propositions are safe hypotheses, and which claims are unsupported or unacceptable? | AI claim ledger, review burden notes, factual-support risks, human-control constraints. |
 
-Decision input drafts live under [04-synthesis-and-decision-inputs](./04-synthesis-and-decision-inputs/README.md).
+Decision input drafts live under [04-synthesis](./04-synthesis/README.md).
 
 ## Starting Context - Not Requirements
 

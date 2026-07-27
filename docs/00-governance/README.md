@@ -9,4 +9,6 @@ Rules and decisions that apply throughout the lifecycle. This is not a substitut
 - [`product-guardrails.md`](./product-guardrails.md): human-control and user-safety constraints.
 - [`source-policy.md`](./source-policy.md): source approval and provenance policy.
 - [`ai-agent-governance.md`](./ai-agent-governance.md): authority limits, human-only approvals, and required controls for AI-assisted work.
-- [`idea-park.md`](./idea-park.md): safe, non-binding capture for untriaged ideas.
+- [`status-taxonomy.md`](./status-taxonomy.md): shared workflow statuses and authority labels.
+- [`restructure-migration-ledger.md`](./restructure-migration-ledger.md): archive-first path and authority record.
+- Raw idea capture now lives under [`02-ideation-scope/00-inbox`](../02-ideation-scope/00-inbox/README.md).

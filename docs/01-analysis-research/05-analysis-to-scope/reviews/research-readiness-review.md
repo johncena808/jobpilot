@@ -7,9 +7,9 @@ authority: record
 human-approval-required: true
 links:
   - ../tasks/ATS-001-research-readiness-review.md
-  - ../../04-synthesis-and-decision-inputs/singapore-jobpilot-research-report.md
+  - ../../04-synthesis/reports/singapore-jobpilot-research-report.md
   - ../../00-research-operations/coverage-matrix.md
-  - ../../04-synthesis-and-decision-inputs/evidence-gaps.md
+  - ../../04-synthesis/gaps/evidence-gaps.md
 ---
 
 # Research Readiness Review

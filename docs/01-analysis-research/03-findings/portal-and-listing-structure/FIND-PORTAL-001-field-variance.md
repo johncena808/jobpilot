@@ -6,7 +6,7 @@ last-reviewed: 2026-07-21
 authority: finding
 links:
   - ../../02-structured-studies/listing-taxonomy/listing-sample-36.md
-  - ../../04-synthesis-and-decision-inputs/portal-field-matrix.md
+  - ../../04-synthesis/matrices/portal-field-matrix.md
 ---
 
 # Core Listing Fields Are Common, but Decision-Critical Fields Are Sparse

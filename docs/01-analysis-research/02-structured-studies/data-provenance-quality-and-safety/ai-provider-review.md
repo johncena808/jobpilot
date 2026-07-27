@@ -6,7 +6,7 @@ last-reviewed: 2026-07-21
 authority: evidence
 links:
   - ../../01-public-evidence/ai-and-job-seeking/EVID-20260721-ai-provider-data-controls.md
-  - ../../04-synthesis-and-decision-inputs/dec-005-ai-boundary.md
+  - ../../04-synthesis/decision-inputs/dec-005-ai-boundary.md
 ---
 
 # AI Provider Review

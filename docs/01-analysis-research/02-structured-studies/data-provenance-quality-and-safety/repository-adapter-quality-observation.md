@@ -14,7 +14,7 @@ evidence_label: verified_public_fact
 confidence: high
 limitations: Reports are dated 2026-07-19, cover only three query bundles, and do not establish current source permission or full semantic accuracy.
 links:
-  - ../../04-synthesis-and-decision-inputs/dec-002-source-policy.md
+  - ../../04-synthesis/decision-inputs/dec-002-source-policy.md
   - ./quality-safety-accessibility-controls.md
 ---
 

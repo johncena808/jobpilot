@@ -40,7 +40,7 @@ docs/01-analysis-research/
 │  ├─ interview-processes/
 │  ├─ ai-time-effort-and-trust/
 │  └─ privacy-accessibility-and-operations/
-└─ 04-synthesis-and-decision-inputs/
+└─ 04-synthesis/
 ```
 
 ## Folder Responsibilities
@@ -51,7 +51,7 @@ docs/01-analysis-research/
 | `01-public-evidence/` | Source-level public evidence notes. Store each source once. |
 | `02-structured-studies/` | Comparable research products such as stakeholder profiles, listing matrices, source cards, catalogues, and ledgers. |
 | `03-findings/` | Evidence-backed findings by domain. Findings cite evidence and limitations. |
-| `04-synthesis-and-decision-inputs/` | Cross-domain synthesis, evidence gaps, and decision inputs for scope. |
+| `04-synthesis/` | Cross-domain synthesis, evidence gaps, and decision inputs for scope. |
 
 ## Stakeholder Handling
 

@@ -1,0 +1,9 @@
+{
+  "countries": ["Singapore"],
+  "job_locations": ["OCBC Singapore"],
+  "entities": ["OCBC Bank"],
+  "job_functions": ["Software Engineering", "Infrastructure Engineering"],
+  "contract_types": ["Permanent"],
+  "time_types": ["Full time"],
+  "remote_types": ["Hybrid"]
+}

@@ -6,7 +6,7 @@ last-reviewed: 2026-07-21
 authority: evidence
 links:
   - ../../01-public-evidence/privacy-policy-accessibility-and-standards/EVID-20260721-pdpa-recruitment-data.md
-  - ../../04-synthesis-and-decision-inputs/dec-004-data-consent-retention.md
+  - ../../04-synthesis/decision-inputs/dec-004-data-consent-retention.md
 ---
 
 # Data Boundary, Provenance, and Retention

@@ -6,4 +6,4 @@ Research findings about listing fields, source differences, ambiguity, freshness
 - [FIND-PORTAL-002 - Public visibility does not create a launch source](./FIND-PORTAL-002-source-permission.md)
 - [FIND-PORTAL-003 - Freshness, identity, and semantic relevance need independent controls](./FIND-PORTAL-003-freshness-identity.md)
 
-These findings inform the [portal field matrix](../../04-synthesis-and-decision-inputs/portal-field-matrix.md) and [DEC-002](../../04-synthesis-and-decision-inputs/dec-002-source-policy.md).
+These findings inform the [portal field matrix](../../04-synthesis/matrices/portal-field-matrix.md) and [DEC-002](../../04-synthesis/decision-inputs/dec-002-source-policy.md).

@@ -48,11 +48,11 @@ The first outcome must be usable across at least one operational/non-PMET contex
 The analysis evidence is adequate to ideate a narrow comparison-and-planning concept, subject to the remaining decision approvals:
 
 - [market evidence map](./01-public-evidence/market-and-industry/singapore-market-evidence-map.md);
-- [industry comparison](./04-synthesis-and-decision-inputs/singapore-industry-comparison.md);
+- [industry comparison](./04-synthesis/reports/singapore-industry-comparison.md);
 - [stakeholder profiles](./02-structured-studies/stakeholder-profiles/README.md);
 - [36-listing field study](./02-structured-studies/listing-taxonomy/listing-sample-36.md);
-- [source and API decision input](./04-synthesis-and-decision-inputs/dec-002-source-policy.md);
+- [source and API decision input](./04-synthesis/decision-inputs/dec-002-source-policy.md);
 - [application/interview map](./02-structured-studies/application-and-interview-maps/application-and-interview-map.md);
 - [resume and ATS catalogue](./02-structured-studies/resume-and-ats-catalogue/resume-and-ats-practice-catalogue.md);
-- [data and AI boundaries](./04-synthesis-and-decision-inputs/dec-004-data-consent-retention.md) and [DEC-005](./04-synthesis-and-decision-inputs/dec-005-ai-boundary.md);
-- [research synthesis](./04-synthesis-and-decision-inputs/research-synthesis.md) and [gap register](./04-synthesis-and-decision-inputs/evidence-gaps.md).
+- [data and AI boundaries](./04-synthesis/decision-inputs/dec-004-data-consent-retention.md) and [DEC-005](./04-synthesis/decision-inputs/dec-005-ai-boundary.md);
+- [research synthesis](./04-synthesis/reports/research-synthesis.md) and [gap register](./04-synthesis/gaps/evidence-gaps.md).

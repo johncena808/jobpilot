@@ -108,7 +108,7 @@ Six HTML fixture files exist across four portal folders: Careers@Gov, CSA Career
 
 The repository contains no checked-in `pyproject.toml`, requirements file, lockfile, pytest configuration, tox configuration, pre-commit configuration, Dockerfile, Makefile, or GitHub Actions workflow. No deployable backend service, authenticated user model, persistent job/application store, scheduling/queue mechanism, or operational release definition was found.
 
-The single-file [`jobpilot.html`](../../../../jobpilot.html) asks the user for an Anthropic API key, uses `anthropic-dangerous-allow-browser`, calls Anthropic directly from the browser, and attempts browser-side calls to JobStreet and MyCareersFuture. It also conditionally uses `window.storage`. This demonstrates a prototype interaction, not an acceptable production secret boundary, permitted source integration, durable data model, or backend architecture.
+The single-file [`jobpilot.html`](../../../../prototypes/legacy-single-file/jobpilot.html) asks the user for an Anthropic API key, uses `anthropic-dangerous-allow-browser`, calls Anthropic directly from the browser, and attempts browser-side calls to JobStreet and MyCareersFuture. It also conditionally uses `window.storage`. This demonstrates a prototype interaction, not an acceptable production secret boundary, permitted source integration, durable data model, or backend architecture.
 
 ## Data Contract and Provenance Gaps
 

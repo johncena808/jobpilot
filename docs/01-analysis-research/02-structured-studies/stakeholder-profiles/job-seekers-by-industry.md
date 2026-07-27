@@ -7,7 +7,7 @@ authority: evidence
 links:
   - ../../01-public-evidence/market-and-industry/singapore-market-evidence-map.md
   - ../../03-findings/market-and-industry/README.md
-  - ../../04-synthesis-and-decision-inputs/singapore-industry-comparison.md
+  - ../../04-synthesis/reports/singapore-industry-comparison.md
 ---
 
 # Singaporean Citizen Job Seekers by Industry

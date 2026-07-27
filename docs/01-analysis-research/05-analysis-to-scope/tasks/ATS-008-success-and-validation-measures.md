@@ -7,8 +7,8 @@ authority: plan
 human-approval-required: true
 links:
   - ./ATS-006-concept-generation-and-comparison.md
-  - ../../04-synthesis-and-decision-inputs/dec-003-mvp-boundary.md
-  - ../../../02-ideation-scope/success-measures.md
+  - ../../04-synthesis/decision-inputs/dec-003-mvp-boundary.md
+  - ../../../02-ideation-scope/04-scope-draft/success-measures.md
 ---
 
 # ATS-008 - Success and Validation Measures
@@ -40,7 +40,7 @@ Product, quality/test, research, accessibility, privacy, security, data, technic
 
 ## Deliverables
 
-- Draft update to [`success-measures.md`](../../../02-ideation-scope/success-measures.md)
+- Draft update to [`success-measures.md`](../../../02-ideation-scope/04-scope-draft/success-measures.md)
 - Measure links in the scope traceability matrix
 
 ## Dependencies
