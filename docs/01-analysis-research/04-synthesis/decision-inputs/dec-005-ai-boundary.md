@@ -2,7 +2,7 @@
 id: DEC-005
 status: ready-for-governance-review
 owner: product-owner
-last-reviewed: 2026-07-22
+last-reviewed: 2026-08-02
 authority: decision-input
 links:
   - ../../research-plan.md
@@ -10,6 +10,7 @@ links:
   - ../../02-structured-studies/data-provenance-quality-and-safety/ai-provider-review.md
   - ../../02-structured-studies/data-provenance-quality-and-safety/quality-safety-accessibility-controls.md
   - ../../03-findings/ai-time-effort-and-trust/README.md
+  - ../../03-findings/privacy-accessibility-and-operations/FIND-GAP-002-ai-net-benefit-readiness.md
 ---
 
 # DEC-005 - AI Boundary
@@ -32,6 +33,7 @@ No AI capability, provider, prompt helper, candidate-profile processing, or role
 |---|---|---|
 | AI claim ledger | Adequate for a limited decision | Singapore public sources document assistance use cases, not outcome effectiveness. |
 | Review burden notes | Evidence gap | Must be measured with synthetic evaluation and later user research. |
+| AI net-benefit readiness finding | Complete for evaluation design | Non-AI baseline, fixture protocol, measures, and stop conditions are defined; no evaluation result or provider choice exists. |
 | Factual-support risks | Complete for analysis | Fabricated experience, omitted requirements, prompt injection, stale source facts, bias, and automation bias require tests and controls. |
 | Human-control constraints | Existing and supported | Current Singapore agentic-AI guidance supports bounded power, meaningful checkpoints, transparency, and human accountability. |
 

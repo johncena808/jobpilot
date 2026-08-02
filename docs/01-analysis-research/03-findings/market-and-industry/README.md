@@ -13,6 +13,9 @@ links:
 
 # Market and Industry Findings
 
+- [FIND-GAP-001 - Direct-user priority validation is not yet executable](./FIND-GAP-001-direct-user-priority-readiness.md)
+- [FIND-GAP-004 - Sector profiles establish a design handover, not cross-sector validation](./FIND-GAP-004-sector-profile-library.md)
+
 ## Executive Finding
 
 Singapore's labour market remains active but uneven. In March 2026 there were 73,300 vacancies, 1.46 vacancies per unemployed person, and citizen unemployment of 3.1%. These aggregate conditions do not mean matching is easy: demand, restructuring, experience requirements, licences, work conditions, accessibility, and hiring channels vary by sector and role.

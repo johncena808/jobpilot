@@ -2,11 +2,12 @@
 id: SYN-GAPS-001
 status: active
 owner: research-lead
-last-reviewed: 2026-07-21
+last-reviewed: 2026-08-02
 authority: synthesis
 links:
   - ../../research-plan.md
   - ../../00-research-operations/initial-research-gaps.md
+  - ./pending-research/README.md
 ---
 
 # Evidence Gaps
@@ -15,12 +16,12 @@ Use this as the living gap register during research. Start with the known gaps, 
 
 | Gap ID | Gap | Evidence area | Severity | Impact on decisions | Next action |
 |---|---|---|---|---|---|
-| GAP-001 | No interviews, surveys, or direct observation. | Methodology | High | Behavioural need and adoption claims remain hypotheses. | Keep direct-user claims out of MVP evidence. |
+| GAP-001 | No interviews, surveys, or direct observation. | Methodology | High | Behavioural need and adoption claims remain hypotheses. | Keep direct-user claims out of MVP evidence; [readiness finding](../../03-findings/market-and-industry/FIND-GAP-001-direct-user-priority-readiness.md) and [pending direct-user priority validation](./pending-research/GAP-001-direct-user-priority-validation.md) remain open pending human-approved participant research. |
 | GAP-002 | Public recruiter material may not reflect real screening practice. | Application workflow | Medium | Recruiter rules may be overgeneralised. | Require source context and limitation labels. |
 | GAP-003 | ATS claims are often vendor-driven or generic. | Resume/ATS | High | Avoid "beat ATS" claims. | Separate vendor material from independent public evidence. |
 | GAP-004 | Time-to-apply data may be non-Singapore or anecdotal. | Time/effort | Medium | Avoid time-saving success claims without better evidence. | Use claim ledger with country and method fields. |
 | GAP-005 | Portal access may be technically possible but not policy-approved. | Source viability | High | Source cannot enter launch scope until approved. | Complete `SRC-` cards. |
-| GAP-006 | Industry coverage may be uneven. | Industry coverage | Medium | Cross-industry claims may be weak. | Use coverage matrix and state gaps. |
+| GAP-006 | Industry coverage may be uneven. | Industry coverage | Medium | Cross-industry claims may be weak. | Use coverage matrix and state gaps. See the [draft sector-profile library](../reports/sector-profile-library/README.md) and [pending sector-profile library research](./pending-research/GAP-004-sector-profile-library-and-terminology-research.md). |
 | GAP-007 | Existing prototype behaviour may imply product scope. | Prototype evidence | Medium | Unvalidated UI ideas may be mistaken for requirements. | Treat prototype as inspiration only. |
 | GAP-008 | Public job descriptions may omit actual expectations. | Matching/suitability | High | Suitability explanations may be incomplete. | Preserve `unknown` and source limits. |
 | GAP-009 | A job-source API may be free for testing but not legitimate for production job discovery. | API/feed viability | High | Early implementation could depend on a source we cannot launch. | Separate free tier, partner approval, terms, live listing access, and production permission. |
@@ -41,9 +42,9 @@ Use this as the living gap register during research. Start with the known gaps, 
 | GAP-024 | Existing adapter benchmarks do not prove semantic correctness or reproducibility. | Technical quality | High | A `passed` adapter can return unrelated/repeated details or fail outside the original environment. | Add versioned provenance contracts, fixture corpus, search-to-detail identity assertions, and network-free CI before support claims. |
 | GAP-025 | Job-scam risk and possible employment-agency licensing boundaries affect the business model. | Trust/legal | High | Application processing, placement, or recruiter communication may expose users and create regulatory obligations. | Preserve official verification paths and obtain Singapore legal review before those features. |
 | GAP-026 | Citizen-only industry detail is limited; many official sector statistics cover residents. | Market/segment | Medium | Segment selection may overstate Singaporean-citizen evidence. | Keep population labels and validate the chosen segment directly later. |
-| GAP-027 | Detailed frontline, SME, retail/F&B, logistics, manufacturing, built-environment, and some healthcare/social-service hiring workflows remain weak. | Cross-industry workflow | High | A shared product may inherit PMET/public-sector/technology bias. | Include contrasting synthetic cases now and targeted direct/desk validation before sector-specific design claims. |
-| GAP-028 | No defensible Singapore measure of manual application time, AI correction time, or net review burden was found. | Time/effort/AI | High | Time-saving claims and AI prioritisation remain unsupported. | Measure task and correction time during later concept/usability evaluation; make no savings promise. |
-| GAP-029 | AI job-search availability is documented, but Singapore effectiveness, trust, fairness, and outcome benefit are unproven. | AI/user value | High | AI may add privacy and review cost without demonstrated benefit. | Keep a non-AI baseline and require synthetic evaluation plus later direct user research. |
+| GAP-027 | Detailed frontline, SME, retail/F&B, logistics, manufacturing, built-environment, and some healthcare/social-service hiring workflows remain weak. | Cross-industry workflow | High | A shared product may inherit PMET/public-sector/technology bias. | The [sector-profile finding](../../03-findings/market-and-industry/FIND-GAP-004-sector-profile-library.md) and [draft library](../reports/sector-profile-library/README.md) provide a bounded design handover. Include contrasting synthetic cases and targeted direct validation before sector-specific design claims. |
+| GAP-028 | No defensible Singapore measure of manual application time, AI correction time, or net review burden was found. | Time/effort/AI | High | Time-saving claims and AI prioritisation remain unsupported. | The [AI net-benefit readiness finding](../../03-findings/privacy-accessibility-and-operations/FIND-GAP-002-ai-net-benefit-readiness.md) defines measurement but contains no results. Run the [pending AI net-benefit evaluation](./pending-research/GAP-002-ai-net-benefit-evaluation.md) before making a savings promise. |
+| GAP-029 | AI job-search availability is documented, but Singapore effectiveness, trust, fairness, and outcome benefit are unproven. | AI/user value | High | AI may add privacy and review cost without demonstrated benefit. | Keep a non-AI baseline and require synthetic evaluation plus later direct user research. See the [evaluation-readiness finding](../../03-findings/privacy-accessibility-and-operations/FIND-GAP-002-ai-net-benefit-readiness.md) and [pending task](./pending-research/GAP-002-ai-net-benefit-evaluation.md). |
 | GAP-030 | Workplace Fairness Act commencement and other current policy/provider/source facts can change before launch. | Regulatory freshness | Medium | Research conclusions can drift between analysis and release. | Refresh official terms, law commencement, provider policies, and standards at design freeze and release review. |
 
 ## Post-Research Disposition

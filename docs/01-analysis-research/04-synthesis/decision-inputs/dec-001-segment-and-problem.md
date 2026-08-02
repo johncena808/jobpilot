@@ -2,13 +2,15 @@
 id: DEC-001
 status: ready-for-governance-review
 owner: product-owner
-last-reviewed: 2026-07-21
+last-reviewed: 2026-08-02
 authority: decision-input
 links:
   - ../../research-plan.md
   - ../../02-structured-studies/stakeholder-profiles/README.md
   - ../reports/current-state-public-evidence-map.md
   - ../reports/singapore-industry-comparison.md
+  - ../reports/sector-profile-library/README.md
+  - ../../03-findings/market-and-industry/FIND-GAP-004-sector-profile-library.md
   - ../gaps/evidence-gaps.md
   - ../../00-research-operations/coverage-matrix.md
 ---
@@ -26,6 +28,7 @@ Which Singaporean citizen job-seeking contexts have documented workflow friction
 | Market evidence map | Complete for limited claims | Current official Singapore sources; citizen/resident distinctions preserved. |
 | Industry comparison | Complete for limited claims | Six clusters; no IT-first conclusion; sector workflows remain uneven. |
 | Stakeholder profile catalogue | Complete for desk research | Six industry, eight life-stage/constraint, and system-stakeholder profiles with unknowns. |
+| Sector-profile library | Draft design handover | Six focused profiles preserve terminology, role constraints, and cross-sector ambiguity; direct-user and accountable domain validation remain pending. |
 | Public stakeholder-lens findings | Complete for desk research | Job seeker, employer/recruiter, coach/support, source/ATS/AI, governance and operations lenses. |
 | Decision gate checklist | Ready | Role-based authority, required approvers, evidence, stop conditions, and downstream validation defined. |
 | Evidence gap register | Active | Direct user validation, source approval, process coverage, time/effort, and legal/technical gates remain. |
